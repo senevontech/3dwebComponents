@@ -2,9 +2,11 @@
 import { Code } from 'astro:components';
 import Base from '../../layouts/Base.astro';
 import ItemCard from '../../components/ItemCard.astro';
+import RevealText from '../../components/RevealText.astro';
+import Watermark from '../../components/Watermark.astro';
 import ItemPreview from '../../islands/ItemPreview';
 import ProDownload from '../../islands/ProDownload';
-import { CATEGORIES, catalog, formatBytes } from '../../lib/catalog';
+import { CATEGORIES, browseEntries, catalog, formatBytes } from '../../lib/catalog';
 import { SITE } from '../../config';
 import type { CatalogItem } from '@fw3d/types';
 
@@ -15,35 +17,35 @@ export function getStaticPaths() {
 const { item } = Astro.props as { item: CatalogItem };
 const isPro = item.tier === 'pro';
 const cli = `${SITE.cli} add ${item.slug}`;
-const related = catalog.filter((i) => i.slug !== item.slug && i.category === item.category).slice(0, 3);
+const related = browseEntries.filter((i) => i.slug !== item.slug && i.category === item.category).slice(0, 3);
 const peer = ['three', '@react-three/fiber', '@react-three/drei', ...Object.keys(item.dependencies)].join(' ');
 const lang = (p: string) => (p.endsWith('.ts') ? 'ts' : 'tsx');
 ---
 
 <Base title={`${item.title}: ${CATEGORIES[item.category]}`} description={item.summary}>
-  <section class="container-page pt-10 pb-6">
-    <nav class="mb-6 text-sm text-zinc-500" aria-label="Breadcrumb">
-      <a href="/items" class="hover:text-white">Components</a>
-      <span class="mx-2">/</span>
-      <a href={`/categories/${item.category}`} class="hover:text-white">{CATEGORIES[item.category]}</a>
+  <section class="relative overflow-hidden pt-10 pb-10 sm:pt-16 sm:pb-14">
+    <Watermark text={item.title.split(' ')[0]} class="-top-[0.08em] -right-[0.04em]" />
+    <div class="container-page relative">
+    <nav class="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-mist/50" aria-label="Breadcrumb" data-reveal="fade">
+      <a href="/" class="hover:text-primary">Components</a>
+      <span aria-hidden="true">/</span>
+      <a href={`/categories/${item.category}`} class="hover:text-primary">{CATEGORIES[item.category]}</a>
+      <span class:list={['badge ml-1', isPro ? 'badge-pro' : 'badge-free']}>{item.tier}</span>
     </nav>
-    <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-      <div>
-        <div class="mb-3 flex items-center gap-3">
-          <h1 class="text-4xl font-bold sm:text-5xl">{item.title}</h1>
-          <span class:list={['badge', isPro ? 'badge-pro' : 'badge-free']}>{item.tier}</span>
-        </div>
-        <p class="max-w-2xl text-lg text-zinc-400">{item.summary}</p>
-        <div class="mt-4 flex flex-wrap gap-2">
-          {item.tags.map((t) => <span class="rounded-full bg-ink-800 px-2.5 py-1 text-xs text-zinc-400">#{t}</span>)}
+    <RevealText as="h1" class="display-xl max-w-[12ch]" text={item.title} />
+    <div class="mt-8 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+      <div data-reveal="fade" style="--d:250ms">
+        <p class="lead max-w-2xl">{item.summary}</p>
+        <div class="mt-5 flex flex-wrap gap-2">
+          {item.tags.map((t) => <span class="rounded-none border border-graphite px-3 py-1 text-xs text-mist/70">#{t}</span>)}
         </div>
       </div>
-      <div class="flex shrink-0 gap-2">
+      <div class="flex shrink-0 flex-wrap gap-2" data-reveal="fade" style="--d:350ms">
         <button class="btn btn-ghost font-mono" data-copy={cli}><span data-copy-label>$ fw3d add {item.slug}</span></button>
         {
           isPro ? (
             <ProDownload client:only="react" slug={item.slug} version={item.version} compact>
-              <a slot="fallback" href="/pricing" class="btn btn-accent">Unlock with Pro</a>
+              <a slot="fallback" href="/pricing" class="btn btn-primary">Unlock with Pro</a>
             </ProDownload>
           ) : (
             <a href={item.bundleUrl} class="btn btn-primary" download>
@@ -53,25 +55,26 @@ const lang = (p: string) => (p.endsWith('.ts') ? 'ts' : 'tsx');
         }
       </div>
     </div>
+    </div>
   </section>
 
-  <section class="container-page">
+  <section class="container-page" data-reveal="fade">
     <ItemPreview client:only="react" slug={item.slug} exportName={item.exportName} props={item.props} modelUrl={item.previewModelUrl} />
-    {isPro && <p class="mt-3 text-xs text-zinc-500">Preview uses a reduced-quality model. Pro downloads include the full-quality model and source files.</p>}
+    {isPro && <p class="mt-3 text-xs text-neutral-500">Preview uses a reduced-quality model. Pro downloads include the full-quality model and source files.</p>}
   </section>
 
   <section class="container-page mt-14 grid gap-10 lg:grid-cols-[1fr_320px]">
     <div class="min-w-0 space-y-14">
       <!-- Install -->
       <div data-tabs>
-        <h2 class="mb-4 text-2xl font-semibold">Install</h2>
-        <div class="mb-4 flex gap-1 rounded-full border border-ink-700 bg-ink-900 p-1 text-sm" role="tablist">
+        <h2 class="mb-6 text-[clamp(2rem,5vw,3.5rem)] leading-none tracking-[-0.045em]">Install</h2>
+        <div class="mb-5 flex gap-1 overflow-x-auto rounded-none border border-graphite p-1 text-sm [scrollbar-width:none]" role="tablist">
           {
             ['CLI', 'AI prompt', 'Download', 'Manual'].map((t) => (
               <button
                 role="tab"
                 data-tab={t}
-                class="flex-1 rounded-full px-3 py-1.5 text-zinc-400 aria-selected:bg-ink-700 aria-selected:text-white"
+                class="min-h-10 flex-1 rounded-none px-4 whitespace-nowrap text-mist/60 transition hover:text-white aria-selected:bg-primary aria-selected:font-bold aria-selected:text-black"
               >
                 {t}
               </button>
@@ -81,35 +84,35 @@ const lang = (p: string) => (p.endsWith('.ts') ? 'ts' : 'tsx');
 
         <div data-panel="CLI" class="space-y-4">
           <div class="card flex items-center justify-between gap-3 p-4 font-mono text-sm">
-            <code class="truncate"><span class="text-zinc-500">$</span> {cli}</code>
+            <code class="truncate"><span class="text-neutral-500">$</span> {cli}</code>
             <button class="btn btn-ghost shrink-0 !py-1.5 text-xs" data-copy={cli}><span data-copy-label>Copy</span></button>
           </div>
-          <p class="text-sm text-zinc-400">
-            Writes the component to <code class="text-zinc-200">src/components/fw3d/{item.slug}/</code>
-            {item.model && <>, downloads the model to <code class="text-zinc-200">public/{item.model.target}</code></>}
+          <p class="text-sm text-neutral-400">
+            Writes the component to <code class="text-white">src/components/fw3d/{item.slug}/</code>
+            {item.model && <>, downloads the model to <code class="text-white">public/{item.model.target}</code></>}
             {' '}and installs missing dependencies.
-            {isPro && <> Pro items need <code class="text-zinc-200">npx fw3d login</code> (or <code class="text-zinc-200">FW3D_TOKEN</code>) and an active subscription.</>}
+            {isPro && <> Pro items need <code class="text-white">npx fw3d login</code> (or <code class="text-white">FW3D_TOKEN</code>) and an active subscription.</>}
           </p>
         </div>
 
         <div data-panel="AI prompt" class="space-y-3">
-          <pre id="prompt" class="card max-h-80 overflow-auto p-4 font-mono text-[13px] leading-6 whitespace-pre-wrap text-zinc-300">{item.prompt}</pre>
-          <button class="btn btn-accent" data-copy-from="#prompt"><span data-copy-label>Copy prompt</span></button>
-          <p class="text-sm text-zinc-400">Paste into Cursor, Claude Code, v0, Bolt or any coding agent. Machine-readable docs: <a class="text-cyan" href={`/r/${item.slug}.md`}>/r/{item.slug}.md</a></p>
+          <pre id="prompt" class="card max-h-80 overflow-auto p-4 font-mono text-[13px] leading-6 whitespace-pre-wrap text-neutral-300">{item.prompt}</pre>
+          <button class="btn btn-primary" data-copy-from="#prompt"><span data-copy-label>Copy prompt</span></button>
+          <p class="text-sm text-neutral-400">Paste into Cursor, Claude Code, v0, Bolt or any coding agent. Machine-readable docs: <a class="text-primary" href={`/r/${item.slug}.md`}>/r/{item.slug}.md</a></p>
         </div>
 
         <div data-panel="Download" class="space-y-3">
           {
             isPro ? (
               <div class="card p-5">
-                <p class="mb-4 text-sm text-zinc-300">The zip contains the component, the full-quality <code>.glb</code>, source files, a README and the Pro license.</p>
+                <p class="mb-4 text-sm text-neutral-300">The zip contains the component, the full-quality <code>.glb</code>, source files, a README and the Pro license.</p>
                 <ProDownload client:only="react" slug={item.slug} version={item.version}>
-                  <a slot="fallback" href="/pricing" class="btn btn-accent">Subscribe to download</a>
+                  <a slot="fallback" href="/pricing" class="btn btn-primary">Subscribe to download</a>
                 </ProDownload>
               </div>
             ) : (
               <div class="card p-5">
-                <p class="mb-4 text-sm text-zinc-300">Component{item.model && <>, optimized <code>.glb</code> model</>}, README and license.</p>
+                <p class="mb-4 text-sm text-neutral-300">Component{item.model && <>, optimized <code>.glb</code> model</>}, README and license.</p>
                 <a href={item.bundleUrl} class="btn btn-primary" download>Download {item.slug}-{item.version}.zip</a>
               </div>
             )
@@ -125,7 +128,7 @@ const lang = (p: string) => (p.endsWith('.ts') ? 'ts' : 'tsx');
             item.model && (
               <div>
                 <h3 class="mb-2 text-sm font-semibold">2. Add the model</h3>
-                <p class="text-sm text-zinc-400">
+                <p class="text-sm text-neutral-400">
                   Put <code>{item.model.target.split('/').pop()}</code> from the zip in <code>public/{item.model.target}</code>, or pass a <code>modelUrl</code> prop.
                 </p>
               </div>
@@ -137,13 +140,13 @@ const lang = (p: string) => (p.endsWith('.ts') ? 'ts' : 'tsx');
           </div>
           {
             isPro ? (
-              <div class="card p-5 text-sm text-zinc-300">🔒 Source code is included with Pro. <a href="/pricing" class="text-cyan">See plans</a></div>
+              <div class="card p-5 text-sm text-neutral-300">🔒 Source code is included with Pro. <a href="/pricing" class="text-primary">See plans</a></div>
             ) : (
               item.sourceFiles.map((f) => (
                 <div>
                   <div class="mb-2 flex items-center justify-between">
-                    <h3 class="font-mono text-sm text-zinc-300">{f.path}</h3>
-                    <button class="text-xs text-zinc-400 hover:text-white" data-copy={f.content}><span data-copy-label>Copy</span></button>
+                    <h3 class="font-mono text-sm text-neutral-300">{f.path}</h3>
+                    <button class="text-xs text-neutral-400 hover:text-white" data-copy={f.content}><span data-copy-label>Copy</span></button>
                   </div>
                   <div class="max-h-[32rem] overflow-auto rounded-xl">
                     <Code code={f.content} lang={lang(f.path)} theme="github-dark" />
@@ -159,10 +162,10 @@ const lang = (p: string) => (p.endsWith('.ts') ? 'ts' : 'tsx');
       {
         item.props.length > 0 && (
           <div>
-            <h2 class="mb-4 text-2xl font-semibold">Props</h2>
+            <h2 class="mb-6 text-[clamp(2rem,5vw,3.5rem)] leading-none tracking-[-0.045em]">Props</h2>
             <div class="card overflow-x-auto">
               <table class="w-full text-left text-sm">
-                <thead class="text-zinc-400">
+                <thead class="text-neutral-400">
                   <tr>
                     <th class="px-4 py-3 font-medium">Name</th>
                     <th class="px-4 py-3 font-medium">Type</th>
@@ -172,15 +175,15 @@ const lang = (p: string) => (p.endsWith('.ts') ? 'ts' : 'tsx');
                 <tbody>
                   {item.props.map((p) => (
                     <tr class="border-t border-ink-800">
-                      <td class="px-4 py-3 font-mono text-cyan">{p.name}</td>
-                      <td class="px-4 py-3 font-mono text-zinc-400">{p.type === 'select' ? p.options?.map((o) => `'${o}'`).join(' | ') : p.type === 'color' ? 'string' : p.type}</td>
-                      <td class="px-4 py-3 font-mono text-zinc-300">{JSON.stringify(p.default)}</td>
+                      <td class="px-4 py-3 font-mono text-primary">{p.name}</td>
+                      <td class="px-4 py-3 font-mono text-neutral-400">{p.type === 'select' ? p.options?.map((o) => `'${o}'`).join(' | ') : p.type === 'color' ? 'string' : p.type}</td>
+                      <td class="px-4 py-3 font-mono text-neutral-300">{JSON.stringify(p.default)}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            <p class="mt-3 text-sm text-zinc-500">All items also accept <code>height</code>, <code>className</code> and <code>style</code>{item.model && <>, plus <code>modelUrl</code></>}.</p>
+            <p class="mt-3 text-sm text-neutral-500">All items also accept <code>height</code>, <code>className</code> and <code>style</code>{item.model && <>, plus <code>modelUrl</code></>}.</p>
           </div>
         )
       }
@@ -189,44 +192,44 @@ const lang = (p: string) => (p.endsWith('.ts') ? 'ts' : 'tsx');
     <!-- Sidebar -->
     <aside class="space-y-5 lg:sticky lg:top-24 lg:self-start">
       <div class="card divide-y divide-ink-800 text-sm">
-        <div class="flex justify-between p-4"><span class="text-zinc-500">Version</span><span>{item.version}</span></div>
-        <div class="flex justify-between p-4"><span class="text-zinc-500">Category</span><a class="hover:text-white" href={`/categories/${item.category}`}>{CATEGORIES[item.category]}</a></div>
+        <div class="flex justify-between p-4"><span class="text-neutral-500">Version</span><span>{item.version}</span></div>
+        <div class="flex justify-between p-4"><span class="text-neutral-500">Category</span><a class="hover:text-white" href={`/categories/${item.category}`}>{CATEGORIES[item.category]}</a></div>
         {
           item.stats ? (
             <>
-              <div class="flex justify-between p-4"><span class="text-zinc-500">Triangles</span><span>{item.stats.triangles.toLocaleString('en')}</span></div>
-              <div class="flex justify-between p-4"><span class="text-zinc-500">Model size</span><span>{formatBytes(item.stats.bytes)} <span class="text-zinc-500">(Meshopt)</span></span></div>
-              <div class="flex justify-between p-4"><span class="text-zinc-500">Meshes / materials</span><span>{item.stats.meshes} / {item.stats.materials}</span></div>
+              <div class="flex justify-between p-4"><span class="text-neutral-500">Triangles</span><span>{item.stats.triangles.toLocaleString('en')}</span></div>
+              <div class="flex justify-between p-4"><span class="text-neutral-500">Model size</span><span>{formatBytes(item.stats.bytes)} <span class="text-neutral-500">(Meshopt)</span></span></div>
+              <div class="flex justify-between p-4"><span class="text-neutral-500">Meshes / materials</span><span>{item.stats.meshes} / {item.stats.materials}</span></div>
             </>
           ) : (
-            <div class="flex justify-between p-4"><span class="text-zinc-500">Model</span><span>Procedural (no file)</span></div>
+            <div class="flex justify-between p-4"><span class="text-neutral-500">Model</span><span>Procedural (no file)</span></div>
           )
         }
-        <div class="flex justify-between p-4"><span class="text-zinc-500">Framework</span><span>React + R3F</span></div>
-        <div class="flex justify-between p-4"><span class="text-zinc-500">License</span><a class="hover:text-white" href="/license">{isPro ? 'Pro commercial' : 'Free'}</a></div>
+        <div class="flex justify-between p-4"><span class="text-neutral-500">Framework</span><span>React + R3F</span></div>
+        <div class="flex justify-between p-4"><span class="text-neutral-500">License</span><a class="hover:text-white" href="/license">{isPro ? 'Pro commercial' : 'Free'}</a></div>
       </div>
       {
         item.changelog.length > 0 && (
           <div class="card p-4 text-sm">
             <h3 class="mb-3 font-semibold">Changelog</h3>
-            <ul class="space-y-2 text-zinc-400">
+            <ul class="space-y-2 text-neutral-400">
               {item.changelog.map((c) => (
-                <li><span class="font-mono text-zinc-200">{c.version}</span> · {c.note}</li>
+                <li><span class="font-mono text-white">{c.version}</span> · {c.note}</li>
               ))}
             </ul>
           </div>
         )
       }
-      {item.credits && <p class="px-1 text-xs text-zinc-500">Credits: {item.credits}</p>}
+      {item.credits && <p class="px-1 text-xs text-neutral-500">Credits: {item.credits}</p>}
     </aside>
   </section>
 
   {
     related.length > 0 && (
       <section class="container-page mt-24">
-        <h2 class="mb-6 text-2xl font-semibold">More {CATEGORIES[item.category].toLowerCase()}</h2>
-        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {related.map((r) => <ItemCard item={r} />)}
+        <RevealText class="display-md mb-10" text={`More *${CATEGORIES[item.category].toLowerCase()}*`} />
+        <div class="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          {related.map((r, i) => <ItemCard item={r} index={i} />)}
         </div>
       </section>
     )

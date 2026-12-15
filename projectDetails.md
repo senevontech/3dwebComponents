@@ -68,8 +68,8 @@ Hero sections · Product showcases · Interactive backgrounds · Scroll stories 
 
 ## 6. Site map
 ```
-/                       Home: featured items, categories, how it works
-/items                  Catalog: filters, search
+/                       Home = component browser: every item, category/tier filters, search
+/items                  Redirects to / (keeps ?category= links working)
 /items/[slug]           Item detail: preview · code · install · license
 /categories/[slug]      Category landing pages (SEO)
 /pricing                Free vs Pro, FAQ, Razorpay checkout

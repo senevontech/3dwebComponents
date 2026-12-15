@@ -14,7 +14,7 @@ export default function ProDownload({ slug, version, compact = false }: { slug: 
   }
   if (!pro) {
     return (
-      <a href={session ? '/pricing' : loginHref('/pricing')} className="btn btn-accent">
+      <a href={session ? '/pricing' : loginHref('/pricing')} className="btn btn-primary">
         {compact ? 'Unlock with Pro' : 'Subscribe to download'}
       </a>
     );

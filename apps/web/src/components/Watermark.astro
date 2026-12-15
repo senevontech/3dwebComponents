@@ -1,0 +1,14 @@
+---
+/** Oversized decorative word behind a section (20% opacity). Parent needs `relative` and should clip overflow. */
+interface Props {
+  text: string;
+  class?: string;
+  /** Drift sideways while scrolling (browsers with scroll-driven animations). */
+  drift?: boolean;
+  /** Fade toward the bottom edge. */
+  fade?: boolean;
+}
+const { text, class: className, drift = true, fade = true } = Astro.props;
+---
+
+<span aria-hidden="true" class:list={['watermark', drift && 'watermark-drift', className]} style={fade ? undefined : '-webkit-mask-image:none;mask-image:none'}>{text}</span>

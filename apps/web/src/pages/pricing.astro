@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import { PLANS, SITE } from '../config';
 import CheckoutButton from '../islands/CheckoutButton';
 import { catalog } from '../lib/catalog';
+import RevealText from '../components/RevealText.astro';
+import Watermark from '../components/Watermark.astro';
 
 const freeCount = catalog.filter((i) => i.tier === 'free').length;
 const proCount = catalog.filter((i) => i.tier === 'pro').length;
@@ -10,7 +12,7 @@ const proCount = catalog.filter((i) => i.tier === 'pro').length;
 const plans = [
   {
     ...PLANS.free,
-    cta: { label: 'Browse free items', href: '/items' },
+    cta: { label: 'Browse free items', href: '/?tier=free' },
     features: [`${freeCount} free items (code + model)`, 'Live preview of every item', 'CLI install for free items', 'Personal & commercial use of free items'],
   },
   {
@@ -38,55 +40,75 @@ const faq = [
 ---
 
 <Base title="Pricing" description="Free 3D components, or unlock every Pro section, full-quality models and a commercial license with FutureWeb3D Pro.">
-  <section class="container-page py-16 text-center">
-    <p class="eyebrow mb-3">Pricing</p>
-    <h1 class="mb-4 text-4xl font-bold sm:text-5xl">Simple, monthly, cancel anytime</h1>
-    <p class="mx-auto max-w-xl text-zinc-400">Start free. Upgrade when you need every section, full-quality models and a commercial license.</p>
+  <section class="relative overflow-hidden pt-12 pb-16 sm:pt-20 sm:pb-24">
+    <Watermark text={PLANS.pro.price} class="-top-[0.08em] -right-[0.04em]" />
+    <div class="container-page relative">
+      <p class="eyebrow mb-6" data-reveal="fade">Pricing</p>
+      <RevealText as="h1" class="display-xl max-w-[11ch]" text="Simple. *Monthly.* Cancel anytime." />
+      <p class="lead mt-8 max-w-lg" data-reveal="fade" style="--d:300ms">
+        Start free. Upgrade when you need every section, full-quality models and a commercial license.
+      </p>
+    </div>
   </section>
 
-  <section class="container-page grid max-w-4xl gap-6 md:grid-cols-2">
+  <section class="container-page grid gap-6 md:grid-cols-2 lg:max-w-6xl">
     {
-      plans.map((p) => (
-        <div class:list={['card relative flex flex-col p-8', p.highlight && 'border-violet/60 shadow-[0_0_80px_-30px_var(--color-violet)]']}>
-          {p.highlight && <span class="badge badge-pro absolute top-6 right-6">Most popular</span>}
-          <h2 class="text-xl font-semibold">{p.name}</h2>
-          <p class="mt-4 mb-6">
-            <span class="font-display text-5xl font-bold text-white">{p.price}</span>
-            <span class="text-zinc-400"> / {p.period}</span>
+      plans.map((p, i) => (
+        <div
+          class:list={[
+            'relative flex flex-col rounded-[var(--radius-card)] border p-7 sm:p-10',
+            p.highlight ? 'border-primary bg-ink-900' : 'border-graphite',
+          ]}
+          data-reveal="fade"
+          style={`--d:${i * 140}ms`}
+        >
+          {p.highlight && <span class="badge badge-pro absolute top-7 right-7 sm:top-10 sm:right-10">Most popular</span>}
+          <h2 class="text-2xl tracking-[-0.03em]">{p.name}</h2>
+          <p class="mt-8 mb-8 flex items-baseline gap-2">
+            <span class:list={['text-[clamp(3.5rem,12vw,6.5rem)] leading-[0.85] font-bold tracking-[-0.06em]', p.highlight ? 'text-primary' : 'text-white']}>{p.price}</span>
+            <span class="text-mist/60">/ {p.period}</span>
           </p>
-          <ul class="mb-8 space-y-3 text-sm text-zinc-300">
+          <ul class="mb-10 space-y-3.5 border-t border-graphite pt-8 text-[15px] text-mist/80">
             {p.features.map((f) => (
-              <li class="flex gap-2.5"><span class="text-cyan">✓</span>{f}</li>
+              <li class="flex gap-3">
+                <span class="mt-2 h-2 w-2 shrink-0 bg-primary" aria-hidden="true" />
+                {f}
+              </li>
             ))}
           </ul>
           {p.highlight ? (
             <div id="subscribe" class="mt-auto scroll-mt-28">
               <CheckoutButton client:only="react" siteName={SITE.name} planLabel={`${p.name}, ${p.price}/${p.period}`}>
-                <span slot="fallback" class="btn btn-accent w-full opacity-60">Subscribe</span>
+                <span slot="fallback" class="btn btn-primary w-full opacity-60">Subscribe</span>
               </CheckoutButton>
             </div>
           ) : (
-            <a href={p.cta.href} class="btn btn-ghost mt-auto">{p.cta.label}</a>
+            <a href={p.cta.href} class="btn btn-ghost btn-arrow mt-auto">{p.cta.label}</a>
           )}
         </div>
       ))
     }
   </section>
-  <p class="container-page mt-4 text-center text-xs text-zinc-500">
+  <p class="container-page mt-6 text-xs text-mist/50 lg:max-w-6xl">
     Prices in INR, inclusive of applicable taxes. <!-- TODO: confirm GST treatment with CA --> Secure checkout by Razorpay: cards, UPI Autopay and netbanking.
   </p>
 
-  <section class="container-page mt-24 max-w-3xl">
-    <h2 class="mb-8 text-3xl font-bold">FAQ</h2>
-    <div class="divide-y divide-ink-800 border-y border-ink-800">
+  <section class="container-page mt-28 grid gap-10 sm:mt-40 lg:max-w-6xl lg:grid-cols-[1fr_1.6fr]">
+    <RevealText class="display-md" text="Questions,|*answered.*" />
+    <div class="border-t border-graphite">
       {
-        faq.map(([q, a]) => (
-          <details class="group py-5">
-            <summary class="flex cursor-pointer list-none items-center justify-between font-medium text-white">
+        faq.map(([q, a], i) => (
+          <details class="group border-b border-graphite" data-reveal="fade" style={`--d:${i * 70}ms`}>
+            <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-6 py-6 text-lg font-bold text-white sm:text-xl [&::-webkit-details-marker]:hidden">
               {q}
-              <span class="text-zinc-500 transition group-open:rotate-45">+</span>
+              <span
+                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-none border border-graphite text-xl leading-none transition duration-300 group-open:border-primary group-open:bg-primary group-open:text-black"
+                aria-hidden="true"
+              >
+                <span class="transition-transform duration-300 group-open:rotate-45">+</span>
+              </span>
             </summary>
-            <p class="mt-3 text-sm text-zinc-400">{a}</p>
+            <p class="-mt-2 pb-6 text-mist/70">{a}</p>
           </details>
         ))
       }

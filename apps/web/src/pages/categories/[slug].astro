@@ -1,23 +1,35 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ItemCard from '../../components/ItemCard.astro';
-import { catalog, usedCategories } from '../../lib/catalog';
+import RevealText from '../../components/RevealText.astro';
+import Watermark from '../../components/Watermark.astro';
+import { browseEntries, usedCategories } from '../../lib/catalog';
 
 export function getStaticPaths() {
   return usedCategories().map((c) => ({ params: { slug: c.slug }, props: { name: c.name } }));
 }
 const { slug } = Astro.params;
 const { name } = Astro.props;
-const items = catalog.filter((i) => i.category === slug);
+const items = browseEntries.filter((i) => i.category === slug);
+const ready = items.filter((i) => !i.soon).length;
 ---
 
-<Base title={`${name}: 3D components`} description={`${items.length} ready-made 3D ${name.toLowerCase()} for React and Next.js. Preview live, install with one command.`}>
-  <section class="container-page py-14">
-    <nav class="mb-6 text-sm text-zinc-500"><a href="/items" class="hover:text-white">Components</a> <span class="mx-2">/</span> {name}</nav>
-    <h1 class="mb-3 text-4xl font-bold">{name}</h1>
-    <p class="mb-10 text-zinc-400">{items.length} 3D {name.toLowerCase()} for React, Next.js, Vite and Astro.</p>
-    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {items.map((item) => <ItemCard item={item} />)}
+<Base title={`${name}: 3D components`} description={`3D ${name.toLowerCase()} for React and Next.js. Preview live, install with one command.`}>
+  <section class="relative overflow-hidden pt-12 pb-14 sm:pt-20 sm:pb-20">
+    <Watermark text={name.split(' ')[0]} class="-top-[0.08em] -right-[0.04em]" />
+    <div class="container-page relative">
+      <nav class="eyebrow mb-6" aria-label="Breadcrumb" data-reveal="fade">
+        <a href="/" class="hover:text-primary">Components</a>
+      </nav>
+      <RevealText as="h1" class="display-xl max-w-[10ch]" text={name} />
+      <p class="lead mt-8 max-w-lg" data-reveal="fade" style="--d:250ms">
+        {items.length} 3D {name.toLowerCase()} for React, Next.js, Vite and Astro{ready < items.length && <>: {ready} ready now, {items.length - ready} coming soon</>}.
+      </p>
+    </div>
+  </section>
+  <section class="container-page">
+    <div class="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map((item, i) => <ItemCard item={item} index={i} />)}
     </div>
   </section>
 </Base>

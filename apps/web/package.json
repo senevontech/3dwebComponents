@@ -16,8 +16,7 @@
   "dependencies": {
     "@astrojs/react": "^7.1.10",
     "@astrojs/sitemap": "^3.7.8",
-    "@fontsource-variable/inter": "^5.3.2",
-    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "@fontsource-variable/onest": "^5.3.2",
     "@fw3d/registry": "workspace:*",
     "@fw3d/types": "workspace:*",
     "@react-three/drei": "^10.7.9",

@@ -43,7 +43,7 @@ export default function LoginForm() {
 
   if (!backendConfigured) {
     return (
-      <div className="card p-6 text-sm text-zinc-300">
+      <div className="card p-6 text-sm text-neutral-300">
         <p className="mb-2 font-semibold text-white">Sign-in isn’t configured yet</p>
         <p>
           Set <code>PUBLIC_SUPABASE_URL</code> and <code>PUBLIC_SUPABASE_ANON_KEY</code> in <code>.env</code> (locally) or in the
@@ -57,10 +57,10 @@ export default function LoginForm() {
     return (
       <div className="card p-6 text-center">
         <p className="mb-2 text-lg font-semibold text-white">Check your inbox</p>
-        <p className="text-sm text-zinc-400">
+        <p className="text-sm text-neutral-400">
           We sent a sign-in link to <span className="text-white">{email}</span>. Open it on this device.
         </p>
-        <button type="button" className="mt-5 text-sm text-cyan hover:underline" onClick={() => setState('idle')}>
+        <button type="button" className="mt-5 text-sm text-primary hover:underline" onClick={() => setState('idle')}>
           Use a different email
         </button>
       </div>
@@ -87,7 +87,7 @@ export default function LoginForm() {
         </button>
       </div>
 
-      <div className="flex items-center gap-3 text-xs text-zinc-500">
+      <div className="flex items-center gap-3 text-xs text-neutral-500">
         <span className="h-px flex-1 bg-ink-700" /> or with email <span className="h-px flex-1 bg-ink-700" />
       </div>
 
@@ -103,9 +103,9 @@ export default function LoginForm() {
           placeholder="you@company.com"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="w-full rounded-xl border border-ink-700 bg-ink-850 px-4 py-2.5 text-sm text-white placeholder:text-zinc-500"
+          className="w-full rounded-xl border border-ink-700 bg-ink-850 px-4 py-2.5 text-sm text-white placeholder:text-neutral-500"
         />
-        <button type="submit" className="btn btn-accent w-full" disabled={state === 'sending'}>
+        <button type="submit" className="btn btn-primary w-full" disabled={state === 'sending'}>
           {state === 'sending' ? 'Sending…' : 'Email me a sign-in link'}
         </button>
       </form>

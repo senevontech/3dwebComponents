@@ -1,0 +1,54 @@
+---
+/**
+ * Heading whose words slide up into view when it scrolls in.
+ * Markup in `text`: *word* = primary color, | = line break.
+ * Screen readers get the plain sentence; the split words are aria-hidden.
+ */
+interface Props {
+  text: string;
+  as?: 'h1' | 'h2' | 'h3' | 'p' | 'span';
+  class?: string;
+  /** Extra delay before the first word, in ms. */
+  delay?: number;
+  id?: string;
+}
+const { text, as: Tag = 'h2', class: className, delay = 0, id } = Astro.props;
+
+const plain = text.replace(/[*|]/g, ' ').replace(/\s+/g, ' ').trim();
+type Token = { word: string; accent: boolean } | { br: true };
+const tokens: Token[] = [];
+for (const line of text.split('|')) {
+  if (tokens.length) tokens.push({ br: true });
+  let accent = false;
+  for (const raw of line.trim().split(/\s+/).filter(Boolean)) {
+    const opens = raw.startsWith('*');
+    const closes = raw.endsWith('*') && (raw.length > 1 || !opens);
+    const word = raw.replace(/\*/g, '');
+    if (opens) accent = true;
+    tokens.push({ word, accent });
+    if (closes) accent = false;
+  }
+}
+let i = 0;
+---
+
+<Tag class={className} id={id} data-reveal="text" style={delay ? `--d:${delay}ms` : undefined}>
+  <span class="sr-only">{plain}</span>
+  <span aria-hidden="true">
+    {
+      tokens.map((t) =>
+        'br' in t ? (
+          <br />
+        ) : (
+          <>
+            <span class="w">
+              <span class:list={[t.accent && 'text-primary']} style={`--i:${i++}`}>
+                {t.word}
+              </span>
+            </span>{' '}
+          </>
+        ),
+      )
+    }
+  </span>
+</Tag>

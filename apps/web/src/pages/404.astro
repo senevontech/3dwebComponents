@@ -1,12 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
+import RevealText from '../components/RevealText.astro';
+import Watermark from '../components/Watermark.astro';
 ---
 
 <Base title="Not found">
-  <section class="container-page flex min-h-[60vh] flex-col items-center justify-center text-center">
-    <p class="eyebrow mb-3">404</p>
-    <h1 class="mb-4 text-4xl font-bold">This page drifted out of orbit</h1>
-    <p class="mb-8 text-zinc-400">The page you’re looking for doesn’t exist or was moved.</p>
-    <a href="/items" class="btn btn-primary">Browse components</a>
+  <section class="relative flex min-h-[75vh] items-center overflow-hidden py-20">
+    <Watermark text="404" class="top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" drift={false} fade={false} />
+    <div class="container-page relative">
+      <p class="eyebrow mb-6" data-reveal="fade">Error 404</p>
+      <RevealText as="h1" class="display-xl max-w-[10ch]" text="Drifted out of *orbit.*" />
+      <p class="lead mt-8 max-w-md" data-reveal="fade" style="--d:300ms">The page you’re looking for doesn’t exist or was moved.</p>
+      <div class="mt-10 flex flex-wrap gap-3" data-reveal="fade" style="--d:420ms">
+        <a href="/" class="btn btn-primary btn-arrow">Browse components</a>
+        <a href="/pricing" class="btn btn-ghost">Pricing</a>
+      </div>
+    </div>
   </section>
 </Base>

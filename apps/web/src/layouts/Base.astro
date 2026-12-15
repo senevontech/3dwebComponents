@@ -30,7 +30,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#07070b" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="preconnect" href="https://assets.mixkit.co" crossorigin />
+    <!-- Reveal styles hide content only when this runs, so the page still reads without JS -->
+    <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body class="flex min-h-dvh flex-col">
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:text-black">Skip to content</a>
@@ -41,6 +44,40 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     {!bare && <Footer />}
 
     <script>
+      // Scroll-triggered reveals: [data-reveal] gets .is-in once it enters the viewport
+      const revealIO = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (!e.isIntersecting) continue;
+            e.target.classList.add('is-in');
+            revealIO.unobserve(e.target);
+          }
+        },
+        { rootMargin: '0px 0px -10% 0px', threshold: 0.12 },
+      );
+      document.querySelectorAll('[data-reveal]').forEach((el) => revealIO.observe(el));
+
+      // Card videos: play while on screen, pause off screen. Stay on the poster for reduced motion / Save-Data.
+      const still =
+        matchMedia('(prefers-reduced-motion: reduce)').matches ||
+        (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
+      if (!still) {
+        const videoIO = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              const v = e.target as HTMLVideoElement;
+              if (e.isIntersecting) v.play().catch(() => {});
+              else v.pause();
+            }
+          },
+          { rootMargin: '120px 0px', threshold: 0.01 },
+        );
+        document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]').forEach((v) => {
+          v.addEventListener('playing', () => v.classList.add('is-playing'), { once: true });
+          videoIO.observe(v);
+        });
+      }
+
       // Copy buttons: <button data-copy="text"> or <button data-copy-from="#id">
       document.addEventListener('click', async (e) => {
         const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-copy],[data-copy-from]');

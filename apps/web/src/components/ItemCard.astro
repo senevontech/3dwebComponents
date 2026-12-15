@@ -1,39 +1,50 @@
 ---
-import type { CatalogItem } from '@fw3d/types';
-import { CATEGORIES, accentOf } from '../lib/catalog';
+import VideoCard from './VideoCard.astro';
+import { CATEGORIES, type BrowseEntry } from '../lib/catalog';
+import { mediaFor } from '../lib/media';
 interface Props {
-  item: CatalogItem;
+  item: Omit<BrowseEntry, 'soon'> & { soon?: boolean };
+  /** Position in the full list: picks a fallback clip. */
+  index?: number;
+  /** Position within its row: staggers the reveal. Defaults to `index`. */
+  stagger?: number;
+  class?: string;
 }
-const { item } = Astro.props;
-const accent = accentOf(item);
+const { item, index = 0, stagger = index, class: className } = Astro.props;
+const soon = item.soon ?? false;
+// Placeholders have no item page, so they render as a plain block instead of a link.
+const Tag = soon ? 'div' : 'a';
 ---
 
-<a
-  href={`/items/${item.slug}`}
-  class="group card block overflow-hidden transition hover:-translate-y-0.5 hover:border-ink-600"
+<Tag
+  href={soon ? undefined : `/items/${item.slug}`}
+  class:list={['block', !soon && 'group focus-visible:outline-offset-4', className]}
+  data-reveal="card"
+  style={`--d:${(stagger % 3) * 110}ms`}
   data-item
   data-category={item.category}
   data-tier={item.tier}
-  data-search={`${item.title} ${item.summary} ${item.tags.join(' ')}`.toLowerCase()}
+  data-search={`${item.title} ${item.summary} ${item.tags.join(' ')}${soon ? ' coming soon' : ''}`.toLowerCase()}
 >
-  <!-- TODO: replace with poster.webp / preview.mp4 once the pipeline renders posters -->
-  <div class="relative aspect-[16/10] overflow-hidden grid-bg" style={`background-color:#0b0b12`}>
-    <div
-      class="absolute inset-0 transition duration-500 group-hover:scale-110"
-      style={`background: radial-gradient(45% 55% at 50% 55%, ${accent}66, transparent 70%)`}
-    >
+  <VideoCard media={mediaFor(item.slug, index)} shade>
+    <span class:list={['badge absolute top-3 right-3 sm:top-4 sm:right-4', item.tier === 'pro' ? 'badge-pro' : 'badge-free']}>{item.tier}</span>
+    {soon && <span class="badge absolute top-3 left-3 bg-white text-black sm:top-4 sm:left-4">Coming soon</span>}
+    <span class="absolute bottom-4 left-4 hidden text-xs font-bold sm:block tracking-[0.18em] text-white/80 uppercase">{CATEGORIES[item.category]}</span>
+  </VideoCard>
+  <div class="flex items-start justify-between gap-3 px-1 pt-3 sm:gap-4 sm:pt-4">
+    <div class="min-w-0">
+      <h3 class:list={['text-lg font-bold tracking-[-0.03em] sm:text-2xl', !soon && 'transition-colors group-hover:text-primary']}>{item.title}</h3>
+      <p class="mt-1 line-clamp-2 text-[13px] text-mist/60 sm:text-sm">{item.summary}</p>
     </div>
-    <svg class="absolute top-1/2 left-1/2 h-20 w-20 -translate-x-1/2 -translate-y-1/2 transition duration-700 group-hover:rotate-[30deg]" viewBox="0 0 32 32" aria-hidden="true">
-      <path d="M16 2 29 9.5v13L16 30 3 22.5v-13Z" fill="none" stroke={accent} stroke-width="1.2" stroke-linejoin="round" />
-      <path d="M16 2v28M3 9.5l13 7.5 13-7.5" fill="none" stroke={accent} stroke-width=".8" opacity=".6" />
-    </svg>
-    <span class:list={['badge absolute top-3 right-3', item.tier === 'pro' ? 'badge-pro' : 'badge-free']}>{item.tier}</span>
+    {
+      !soon && (
+        <span
+          class="mt-0.5 hidden h-10 w-10 shrink-0 items-center sm:flex justify-center border border-graphite text-white transition duration-300 group-hover:border-primary group-hover:bg-primary group-hover:text-black"
+          aria-hidden="true"
+        >
+          <span class="transition-transform duration-300 group-hover:-rotate-45">→</span>
+        </span>
+      )
+    }
   </div>
-  <div class="space-y-1.5 p-4">
-    <div class="flex items-center justify-between gap-2">
-      <h3 class="font-semibold">{item.title}</h3>
-      <span class="text-xs text-zinc-500">{CATEGORIES[item.category]}</span>
-    </div>
-    <p class="line-clamp-2 text-sm text-zinc-400">{item.summary}</p>
-  </div>
-</a>
+</Tag>

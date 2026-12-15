@@ -3,34 +3,109 @@ import Logo from './Logo.astro';
 import AuthMenu from '../islands/AuthMenu';
 import { NAV } from '../config';
 const path = Astro.url.pathname;
+// "/" is the component browser: it also owns item and category pages.
+const active = (href: string) => (href === '/' ? path === '/' || /^\/(items|categories)\//.test(path) : path.startsWith(href));
 ---
 
-<header class="sticky top-0 z-40 border-b border-ink-800/80 bg-ink-950/75 backdrop-blur-xl">
-  <div class="container-page flex h-16 items-center justify-between gap-6">
-    <div class="flex items-center gap-10">
-      <Logo />
-      <nav class="hidden items-center gap-7 text-sm md:flex" aria-label="Main">
-        {
-          NAV.map((n) => (
+<header class="sticky top-0 z-40 border-b border-white/[0.06] bg-black/70 backdrop-blur-xl" data-nav>
+  <div class="container-page flex h-16 items-center justify-between gap-4 sm:h-[4.5rem]">
+    <Logo />
+
+    <nav class="hidden items-center gap-1 text-sm md:flex" aria-label="Main">
+      {
+        NAV.map((n) => (
+          <a
+            href={n.href}
+            class:list={[
+              'rounded-none px-4 py-2 transition',
+              active(n.href) ? 'bg-white/10 text-white' : 'text-mist/60 hover:text-white',
+            ]}
+            aria-current={active(n.href) ? 'page' : undefined}
+          >
+            {n.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <AuthMenu client:only="react">
+        <div slot="fallback" class="flex items-center gap-3">
+          <a href="/login" class="btn btn-ghost hidden sm:inline-flex">Sign in</a>
+          <a href="/pricing" class="btn btn-primary">Get Pro</a>
+        </div>
+      </AuthMenu>
+      <button
+        type="button"
+        class="flex h-11 w-11 items-center justify-center rounded-none border border-graphite md:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Open menu"
+        data-menu-toggle
+      >
+        <span class="relative block h-3 w-4" aria-hidden="true">
+          <span class="absolute top-0 left-0 h-0.5 w-4 bg-white transition duration-300 [[aria-expanded=true]_&]:top-[5px] [[aria-expanded=true]_&]:rotate-45"></span>
+          <span class="absolute bottom-0 left-0 h-0.5 w-4 bg-white transition duration-300 [[aria-expanded=true]_&]:bottom-[5px] [[aria-expanded=true]_&]:-rotate-45"></span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu: oversized links -->
+  <nav
+    id="mobile-menu"
+    class="fixed inset-x-0 top-16 bottom-0 hidden flex-col justify-between overflow-y-auto bg-black px-5 pt-8 pb-10 sm:top-[4.5rem] md:!hidden"
+    aria-label="Mobile"
+    data-menu
+  >
+    <ul class="space-y-1">
+      {
+        [...NAV, { href: '/account', label: 'Account' }].map((n, i) => (
+          <li class="overflow-hidden">
             <a
               href={n.href}
-              class:list={['transition hover:text-white', path.startsWith(n.href) ? 'text-white' : 'text-zinc-400']}
-              aria-current={path.startsWith(n.href) ? 'page' : undefined}
+              class:list={['menu-link block py-1 text-[clamp(2.75rem,14vw,5rem)] leading-[1] font-bold tracking-[-0.05em]', active(n.href) ? 'text-primary' : 'text-white']}
+              style={`--i:${i}`}
             >
               {n.label}
             </a>
-          ))
-        }
-      </nav>
-    </div>
-    <AuthMenu client:only="react">
-      <div slot="fallback" class="flex items-center gap-3">
-        <a href="/login" class="btn btn-ghost hidden sm:inline-flex">Sign in</a>
-        <a href="/pricing" class="btn btn-primary">Get Pro</a>
-      </div>
-    </AuthMenu>
-  </div>
-  <nav class="container-page flex gap-6 overflow-x-auto pb-3 text-sm md:hidden" aria-label="Main mobile">
-    {NAV.map((n) => <a href={n.href} class="text-zinc-400 hover:text-white">{n.label}</a>)}
+          </li>
+        ))
+      }
+    </ul>
+    <a href="/pricing" class="btn btn-primary btn-arrow mt-10 w-full">Get Pro</a>
   </nav>
 </header>
+
+<style>
+  [data-menu].open {
+    display: flex;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-menu].open .menu-link {
+      animation: menu-in 0.8s var(--ease-out-expo) both;
+      animation-delay: calc(var(--i) * 60ms);
+    }
+    @keyframes menu-in {
+      from {
+        transform: translateY(100%);
+      }
+    }
+  }
+</style>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  if (btn && menu) {
+    const set = (open: boolean) => {
+      menu.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      document.documentElement.style.overflow = open ? 'hidden' : '';
+    };
+    btn.addEventListener('click', () => set(!menu.classList.contains('open')));
+    document.addEventListener('keydown', (e) => e.key === 'Escape' && set(false));
+    matchMedia('(min-width: 768px)').addEventListener('change', (e) => e.matches && set(false));
+  }
+</script>

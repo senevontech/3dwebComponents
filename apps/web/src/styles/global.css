@@ -1,106 +1,357 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/inter';
-@import '@fontsource-variable/space-grotesk';
+@import '@fontsource-variable/onest';
 
 @theme {
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Space Grotesk Variable', 'Inter Variable', ui-sans-serif, sans-serif;
+  --font-sans: 'Onest Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Onest Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Code', Menlo, monospace;
 
-  --color-ink-950: #07070b;
-  --color-ink-900: #0d0d14;
-  --color-ink-850: #12121b;
-  --color-ink-800: #181823;
-  --color-ink-700: #23232f;
-  --color-ink-600: #34344a;
-  --color-violet: #8b5cf6;
-  --color-cyan: #22d3ee;
-  --color-pro: #f59e0b;
+  /* Two weights only: Onest Regular and Bold. Map the in-between utilities onto them. */
+  --font-weight-light: 400;
+  --font-weight-normal: 400;
+  --font-weight-medium: 400;
+  --font-weight-semibold: 700;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 700;
+  --font-weight-black: 700;
+
+  /* Palette */
+  --color-primary: #ffc800;
+  --color-mist: #e8e8e8; /* accent: light */
+  --color-graphite: #3d3d3d; /* accent: dark */
+
+  /* AMOLED neutral surfaces (true black base) */
+  --color-ink-950: #000000;
+  --color-ink-900: #0a0a0a;
+  --color-ink-850: #111111;
+  --color-ink-800: #1a1a1a;
+  --color-ink-700: #3d3d3d;
+  --color-ink-600: #5c5c5c;
+
+  /* Sharp system: no rounded corners on cards, buttons, fields or chips */
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+  --radius-3xl: 0;
+  --radius-4xl: 0;
+  --radius-card: 0;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
   html {
     color-scheme: dark;
-    background: var(--color-ink-950);
-    color: #e4e4ec;
+    background: #000;
+    color: var(--color-mist);
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
   body {
     font-family: var(--font-sans);
+    font-weight: 400;
     min-height: 100dvh;
+    overflow-x: clip;
   }
   h1, h2, h3, h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    font-weight: 700;
+    letter-spacing: -0.03em;
     color: #fff;
   }
   ::selection {
-    background: color-mix(in oklab, var(--color-violet) 60%, transparent);
+    background: var(--color-primary);
+    color: #000;
   }
   :focus-visible {
-    outline: 2px solid var(--color-cyan);
-    outline-offset: 2px;
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
   }
 }
 
 @layer components {
   .container-page {
-    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+    @apply mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-12;
   }
+
+  /* ---------- Oversized type ---------- */
+  .display-xl,
+  .display-lg,
+  .display-md {
+    font-weight: 700;
+    color: #fff;
+    text-wrap: balance;
+  }
+  .display-xl {
+    font-size: clamp(3.25rem, 13.5vw, 13rem);
+    line-height: 0.86;
+    letter-spacing: -0.06em;
+  }
+  .display-lg {
+    font-size: clamp(2.75rem, 10vw, 9rem);
+    line-height: 0.88;
+    letter-spacing: -0.055em;
+  }
+  .display-md {
+    font-size: clamp(2.25rem, 6.5vw, 5.75rem);
+    line-height: 0.92;
+    letter-spacing: -0.045em;
+  }
+  .lead {
+    @apply text-base leading-relaxed text-mist/70 sm:text-lg;
+  }
+
+  /* Oversized background word at 20% opacity */
+  .watermark {
+    position: absolute;
+    z-index: 0;
+    font-size: clamp(7rem, 36vw, 36rem);
+    font-weight: 700;
+    line-height: 0.78;
+    letter-spacing: -0.07em;
+    white-space: nowrap;
+    color: var(--color-mist);
+    opacity: 0.2;
+    pointer-events: none;
+    user-select: none;
+    -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 35%, transparent 100%);
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2.5 text-xs font-bold tracking-[0.22em] text-mist uppercase;
+  }
+  .eyebrow::before {
+    content: '';
+    @apply h-2 w-2 bg-primary;
+  }
+
+  /* ---------- Buttons ---------- */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-none px-6 py-2.5 text-sm font-bold whitespace-nowrap transition duration-300;
   }
   .btn-primary {
-    @apply bg-white text-ink-950 hover:bg-zinc-200;
+    @apply bg-primary text-black hover:bg-white;
   }
-  .btn-accent {
-    @apply bg-violet text-white shadow-[0_10px_40px_-12px_var(--color-violet)] hover:brightness-110;
+  .btn-light {
+    @apply bg-white text-black hover:bg-primary;
   }
   .btn-ghost {
-    @apply border border-ink-700 text-zinc-200 hover:border-ink-600 hover:bg-ink-800;
+    @apply border border-graphite text-mist hover:border-mist hover:text-white;
   }
+  .btn-arrow::after {
+    content: '→';
+    @apply transition-transform duration-300;
+  }
+  .btn-arrow:hover::after {
+    transform: translateX(3px);
+  }
+
+  /* ---------- Surfaces ---------- */
   .card {
-    @apply rounded-2xl border border-ink-700/70 bg-ink-900;
+    @apply rounded-[var(--radius-card)] border border-graphite/70 bg-ink-900;
   }
+
+  /* 4:3 media card with a looping video */
+  .media-card {
+    position: relative;
+    isolation: isolate;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: var(--radius-card);
+    background: var(--color-ink-900);
+  }
+  .media-card > video,
+  .media-card > img {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.2s var(--ease-out-expo);
+  }
+  /* The <img> is the poster; the video fades in over it once frames are playing */
+  .media-card > video {
+    opacity: 0;
+    transition:
+      transform 1.2s var(--ease-out-expo),
+      opacity 0.6s ease;
+  }
+  .media-card > video.is-playing {
+    opacity: 1;
+  }
+  .media-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+    pointer-events: none;
+    transition: box-shadow 0.4s;
+  }
+  .group:hover .media-card > video,
+  .group:hover .media-card > img,
+  .group:focus-visible .media-card > video {
+    transform: scale(1.05);
+  }
+  .group:hover .media-card::after,
+  .group:focus-visible .media-card::after {
+    box-shadow: inset 0 0 0 1.5px var(--color-primary);
+  }
+  .media-shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to top, rgb(0 0 0 / 0.85), rgb(0 0 0 / 0.1) 45%, transparent 70%);
+  }
+
   .badge {
-    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold tracking-wide uppercase;
+    @apply inline-flex items-center rounded-none px-2.5 py-1 text-[11px] leading-none font-bold tracking-wider uppercase;
   }
   .badge-free {
-    @apply bg-emerald-400/10 text-emerald-300 ring-1 ring-emerald-400/30;
+    @apply bg-black/60 text-mist ring-1 ring-white/20 backdrop-blur;
   }
   .badge-pro {
-    @apply bg-pro/10 text-pro ring-1 ring-pro/30;
+    @apply bg-primary text-black;
   }
-  .eyebrow {
-    @apply text-xs font-semibold tracking-[0.2em] text-cyan uppercase;
+
+  .chip {
+    @apply inline-flex min-h-10 items-center gap-2 rounded-none border border-graphite px-4 text-sm text-mist transition hover:border-mist hover:text-white;
   }
-  .grid-bg {
-    background-image:
-      linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
-    background-size: 48px 48px;
+  .chip[aria-pressed='true'] {
+    @apply border-primary bg-primary text-black;
   }
+
+  .field {
+    @apply min-h-11 rounded-none border border-graphite bg-ink-900 px-4 text-sm text-white placeholder:text-mist/40;
+  }
+
   /* Long-form text (docs, legal) */
   .prose-page {
-    @apply max-w-3xl text-[15px] leading-7 text-zinc-300;
+    @apply max-w-3xl text-[15px] leading-7 text-mist/80;
   }
-  .prose-page h1 { @apply mb-6 text-4xl font-bold; }
-  .prose-page h2 { @apply mt-12 mb-4 text-2xl font-semibold; }
-  .prose-page h3 { @apply mt-8 mb-3 text-lg font-semibold; }
+  .prose-page h1 { @apply mb-8 text-[clamp(2.5rem,8vw,5rem)] leading-[0.95] tracking-[-0.045em]; }
+  .prose-page h2 { @apply mt-14 mb-4 text-2xl sm:text-3xl; }
+  .prose-page h3 { @apply mt-8 mb-3 text-lg; }
   .prose-page p { @apply my-4; }
-  .prose-page ul { @apply my-4 list-disc space-y-1 pl-6; }
-  .prose-page ol { @apply my-4 list-decimal space-y-1 pl-6; }
-  .prose-page a { @apply text-cyan underline-offset-4 hover:underline; }
-  .prose-page code:not(pre code) { @apply rounded bg-ink-800 px-1.5 py-0.5 font-mono text-[13px] text-zinc-100; }
-  .prose-page pre { @apply my-5 overflow-x-auto rounded-xl border border-ink-700 p-4 text-[13px] leading-6; }
+  .prose-page ul { @apply my-4 list-disc space-y-1 pl-6 marker:text-primary; }
+  .prose-page ol { @apply my-4 list-decimal space-y-1 pl-6 marker:text-primary; }
+  .prose-page a { @apply text-primary underline-offset-4 hover:underline; }
+  .prose-page strong { @apply font-bold text-white; }
+  .prose-page code:not(pre code) { @apply rounded-md bg-ink-800 px-1.5 py-0.5 font-mono text-[13px] text-white; }
+  .prose-page pre { @apply my-5 overflow-x-auto rounded-[var(--radius-card)] border border-graphite p-4 text-[13px] leading-6; }
   .prose-page table { @apply my-6 w-full text-left text-sm; }
-  .prose-page th { @apply border-b border-ink-700 py-2 pr-4 font-semibold text-zinc-100; }
+  .prose-page th { @apply border-b border-graphite py-2 pr-4 font-bold text-white; }
   .prose-page td { @apply border-b border-ink-800 py-2 pr-4; }
-  .prose-page blockquote { @apply my-6 rounded-xl border border-pro/30 bg-pro/5 px-4 py-3 text-amber-100; }
+  .prose-page blockquote { @apply my-6 rounded-[var(--radius-card)] border border-primary/40 bg-primary/5 px-5 py-4 text-mist; }
 }
 
 /* Code blocks from Astro <Code> */
 .astro-code {
-  @apply overflow-x-auto rounded-xl p-4 text-[13px] leading-6;
+  @apply overflow-x-auto rounded-[var(--radius-card)] p-4 text-[13px] leading-6;
   background-color: var(--color-ink-900) !important;
+}
+
+/* ---------- Scroll-triggered reveals ----------
+   Elements start hidden only when JS runs (html.js) and the user allows motion.
+   Base.astro adds .is-in when an element scrolls into view. */
+.w {
+  display: inline-block;
+  overflow: clip;
+  vertical-align: top;
+  /* room for descenders under tight line-heights */
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.w > span {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal='text'] .w > span {
+    transform: translate3d(0, 108%, 0) rotate(4deg);
+    transform-origin: left bottom;
+    transition: transform 1.1s var(--ease-out-expo);
+    transition-delay: calc(var(--i, 0) * 55ms + var(--d, 0ms));
+  }
+  .js [data-reveal='text'].is-in .w > span {
+    transform: none;
+  }
+
+  .js [data-reveal='fade'] {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+    transition:
+      opacity 0.9s ease,
+      transform 1.1s var(--ease-out-expo);
+    transition-delay: var(--d, 0ms);
+  }
+  .js [data-reveal='fade'].is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  .js [data-reveal='card'] {
+    opacity: 0;
+    transform: translate3d(0, 60px, 0);
+    clip-path: inset(14% 8% 0 8% round var(--radius-card));
+    transition:
+      opacity 0.8s ease,
+      transform 1.2s var(--ease-out-expo),
+      clip-path 1.3s var(--ease-out-expo);
+    transition-delay: var(--d, 0ms);
+  }
+  .js [data-reveal='card'].is-in {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 0 0 0 round var(--radius-card));
+  }
+  .js [data-reveal='card'] .media-card > video,
+  .js [data-reveal='card'] .media-card > img {
+    transform: scale(1.3);
+  }
+  .js [data-reveal='card'].is-in .media-card > video,
+  .js [data-reveal='card'].is-in .media-card > img {
+    transform: scale(1);
+    transition-duration: 1.6s;
+  }
+  .js [data-reveal='card'].is-in:hover .media-card > video,
+  .js [data-reveal='card'].is-in:hover .media-card > img {
+    transform: scale(1.05);
+  }
+
+  .js [data-reveal='line'] {
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1.4s var(--ease-out-expo);
+    transition-delay: var(--d, 0ms);
+  }
+  .js [data-reveal='line'].is-in {
+    transform: none;
+  }
+
+  /* Watermarks drift sideways as they cross the viewport (scroll-driven, progressive enhancement) */
+  @supports (animation-timeline: view()) {
+    .watermark-drift {
+      animation: watermark-drift linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+    @keyframes watermark-drift {
+      from { translate: 12% 0; }
+      to { translate: -12% 0; }
+    }
+  }
+
+  /* Marquee */
+  .marquee-track {
+    animation: marquee 40s linear infinite;
+  }
+  @keyframes marquee {
+    to { transform: translate3d(-50%, 0, 0); }
+  }
 }

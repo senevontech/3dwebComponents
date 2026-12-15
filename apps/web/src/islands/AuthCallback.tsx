@@ -32,14 +32,14 @@ export default function AuthCallback() {
   return error ? (
     <div className="card p-6 text-center">
       <p className="mb-2 font-semibold text-white">Sign-in failed</p>
-      <p className="mb-5 text-sm text-zinc-400">{error}</p>
+      <p className="mb-5 text-sm text-neutral-400">{error}</p>
       <a href="/login" className="btn btn-primary">
         Try again
       </a>
     </div>
   ) : (
-    <div className="flex flex-col items-center gap-4 py-10 text-sm text-zinc-400">
-      <div className="h-8 w-8 animate-spin rounded-full border-2 border-ink-600 border-t-cyan" />
+    <div className="flex flex-col items-center gap-4 py-10 text-sm text-neutral-400">
+      <div className="h-8 w-8 animate-spin rounded-full border-2 border-ink-600 border-t-primary" />
       Signing you in…
     </div>
   );

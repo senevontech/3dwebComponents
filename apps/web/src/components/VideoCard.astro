@@ -1,0 +1,35 @@
+---
+/**
+ * 4:3 card with a muted looping video (decorative; the card's text carries the meaning).
+ * Videos load nothing until they scroll into view, then play; they pause off-screen.
+ * With reduced motion or Save-Data the poster stays still. Clips come from src/lib/media.ts.
+ */
+import type { CardMedia } from '../lib/media';
+interface Props {
+  media: CardMedia;
+  class?: string;
+  /** Darken the bottom so overlaid text stays readable. */
+  shade?: boolean;
+  /** Load the poster eagerly (above the fold). */
+  eager?: boolean;
+}
+const { media, class: className, shade = false, eager = false } = Astro.props;
+---
+
+<div class:list={['media-card', className]}>
+  <img src={media.poster} alt="" width="800" height="600" loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined} />
+  <video
+    data-autoplay
+    src={media.src}
+    muted
+    loop
+    playsinline
+    preload="none"
+    disablepictureinpicture
+    disableremoteplayback
+    aria-hidden="true"
+    tabindex="-1"
+  ></video>
+  {shade && <div class="media-shade"></div>}
+  <slot />
+</div>

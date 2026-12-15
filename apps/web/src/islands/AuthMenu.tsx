@@ -53,13 +53,13 @@ export default function AuthMenu() {
           aria-haspopup="menu"
           aria-expanded={open}
           aria-label="Account menu"
-          className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-ink-700 bg-ink-800 text-sm font-semibold text-white hover:border-ink-600"
+          className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-none border border-ink-700 bg-ink-800 text-sm font-semibold text-white hover:border-ink-600"
         >
           {avatar ? <img src={avatar} alt="" className="h-full w-full object-cover" /> : email[0]?.toUpperCase()}
         </button>
         {open && (
           <div role="menu" className="card absolute right-0 mt-2 w-60 overflow-hidden p-1 text-sm shadow-2xl">
-            <p className="truncate px-3 py-2 text-xs text-zinc-500">{email}</p>
+            <p className="truncate px-3 py-2 text-xs text-neutral-500">{email}</p>
             <a role="menuitem" href="/account" className="block rounded-lg px-3 py-2 hover:bg-ink-800">
               Account &amp; billing
             </a>
@@ -69,7 +69,7 @@ export default function AuthMenu() {
             <button
               role="menuitem"
               type="button"
-              className="block w-full rounded-lg px-3 py-2 text-left text-zinc-400 hover:bg-ink-800 hover:text-white"
+              className="block w-full rounded-lg px-3 py-2 text-left text-neutral-400 hover:bg-ink-800 hover:text-white"
               onClick={async () => {
                 await supabase?.auth.signOut();
                 location.href = '/';

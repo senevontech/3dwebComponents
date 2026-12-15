@@ -17,7 +17,7 @@ export default function CheckoutButton({ siteName, planLabel }: Props) {
 
   if (!backendConfigured) {
     return (
-      <button type="button" className="btn btn-accent mt-auto w-full opacity-60" disabled title="Payments are not configured yet">
+      <button type="button" className="btn btn-primary mt-auto w-full opacity-60" disabled title="Payments are not configured yet">
         Subscribe (coming soon)
       </button>
     );
@@ -27,7 +27,7 @@ export default function CheckoutButton({ siteName, planLabel }: Props) {
   }
   if (!session) {
     return (
-      <a href={loginHref('/pricing#subscribe')} className="btn btn-accent mt-auto w-full">
+      <a href={loginHref('/pricing#subscribe')} className="btn btn-primary mt-auto w-full">
         Sign in to subscribe
       </a>
     );
@@ -54,7 +54,7 @@ export default function CheckoutButton({ siteName, planLabel }: Props) {
         name: siteName,
         description: planLabel,
         prefill: sub.prefill,
-        theme: { color: '#8b5cf6' },
+        theme: { color: '#ffc800' },
         handler: async (resp: RazorpayResponse) => {
           setState({ kind: 'busy', label: 'Confirming payment…' });
           try {
@@ -85,7 +85,7 @@ export default function CheckoutButton({ siteName, planLabel }: Props) {
 
   return (
     <div className="mt-auto space-y-3">
-      <button type="button" className="btn btn-accent w-full" onClick={subscribe} disabled={state.kind === 'busy'}>
+      <button type="button" className="btn btn-primary w-full" onClick={subscribe} disabled={state.kind === 'busy'}>
         {state.kind === 'busy' ? state.label : 'Subscribe'}
       </button>
       {state.kind === 'error' && (

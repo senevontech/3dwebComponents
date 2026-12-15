@@ -90,14 +90,14 @@ function Billing({ pro }: { pro: boolean | undefined }) {
     }
   }
 
-  if (sub === undefined) return <Section id="billing" title="Billing"><p className="text-sm text-zinc-500">Loading…</p></Section>;
+  if (sub === undefined) return <Section id="billing" title="Billing"><p className="text-sm text-neutral-500">Loading…</p></Section>;
 
   let status: ReactNode;
   if (!sub || ['completed', 'expired'].includes(sub.status) || (sub.status === 'cancelled' && !pro)) {
     status = (
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <p className="text-sm text-zinc-400">You’re on the <span className="text-white">Free</span> plan.</p>
-        <a href="/pricing" className="btn btn-accent">Upgrade to Pro</a>
+        <p className="text-sm text-neutral-400">You’re on the <span className="text-white">Free</span> plan.</p>
+        <a href="/pricing" className="btn btn-primary">Upgrade to Pro</a>
       </div>
     );
   } else if (sub.status === 'halted') {
@@ -109,7 +109,7 @@ function Billing({ pro }: { pro: boolean | undefined }) {
     );
   } else if (sub.cancel_at_cycle_end || sub.status === 'cancelled') {
     status = (
-      <p className="text-sm text-zinc-300">
+      <p className="text-sm text-neutral-300">
         Pro is cancelled. You keep access until <span className="text-white">{fmtDate(sub.current_end)}</span>. You won’t be charged again.
       </p>
     );
@@ -117,20 +117,20 @@ function Billing({ pro }: { pro: boolean | undefined }) {
     status = (
       <div className="space-y-4">
         {sub.status === 'pending' && (
-          <div className="rounded-xl border border-pro/30 bg-pro/10 p-4 text-sm text-amber-100">
+          <div className="rounded-xl border border-primary/30 bg-primary/10 p-4 text-sm text-mist">
             Your last renewal payment failed. Razorpay will retry automatically.
             {sub.raw?.short_url && <> You can also <a className="underline" href={sub.raw.short_url}>update your payment method</a>.</>}
           </div>
         )}
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <p className="text-sm text-zinc-300">
+          <p className="text-sm text-neutral-300">
             <span className="badge badge-pro mr-2">Pro</span> Renews on <span className="text-white">{fmtDate(sub.current_end)}</span>
           </p>
           {!confirming ? (
             <button type="button" className="btn btn-ghost" onClick={() => setConfirming(true)}>Cancel subscription</button>
           ) : (
             <span className="flex flex-wrap items-center gap-2 text-sm">
-              <span className="text-zinc-400">Cancel at the end of this period?</span>
+              <span className="text-neutral-400">Cancel at the end of this period?</span>
               <button type="button" className="btn btn-ghost !border-red-500/50 text-red-300" disabled={busy} onClick={cancel}>
                 {busy ? 'Cancelling…' : 'Yes, cancel'}
               </button>
@@ -149,7 +149,7 @@ function Billing({ pro }: { pro: boolean | undefined }) {
       {payments.length > 0 && (
         <div className="mt-6 overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="text-zinc-500">
+            <thead className="text-neutral-500">
               <tr><th className="py-2 font-medium">Date</th><th className="py-2 font-medium">Amount</th><th className="py-2 font-medium">Status</th><th className="py-2 font-medium">Payment ID</th></tr>
             </thead>
             <tbody>
@@ -158,12 +158,12 @@ function Billing({ pro }: { pro: boolean | undefined }) {
                   <td className="py-2">{fmtDate(p.created_at)}</td>
                   <td className="py-2">{fmtMoney(p.amount, p.currency)}</td>
                   <td className="py-2 capitalize">{p.status}</td>
-                  <td className="py-2 font-mono text-xs text-zinc-500">{p.razorpay_payment_id}</td>
+                  <td className="py-2 font-mono text-xs text-neutral-500">{p.razorpay_payment_id}</td>
                 </tr>
               ))}
             </tbody>
           </table>
-          <p className="mt-3 text-xs text-zinc-500">Invoices are emailed by Razorpay after each charge.</p>
+          <p className="mt-3 text-xs text-neutral-500">Invoices are emailed by Razorpay after each charge.</p>
         </div>
       )}
     </Section>
@@ -212,16 +212,16 @@ function Tokens() {
 
   return (
     <Section id="tokens" title="API tokens">
-      <p className="mb-5 text-sm text-zinc-400">
-        For CI or AI agents: set <code className="text-zinc-200">FW3D_TOKEN</code> to install Pro items without
-        <code className="text-zinc-200"> fw3d login</code>. Tokens only work while your subscription is active.
+      <p className="mb-5 text-sm text-neutral-400">
+        For CI or AI agents: set <code className="text-neutral-200">FW3D_TOKEN</code> to install Pro items without
+        <code className="text-neutral-200"> fw3d login</code>. Tokens only work while your subscription is active.
       </p>
 
       {created && (
-        <div className="mb-5 rounded-xl border border-cyan/40 bg-cyan/5 p-4">
+        <div className="mb-5 rounded-xl border border-primary/40 bg-primary/5 p-4">
           <p className="mb-2 text-sm font-semibold text-white">Copy your new token now. It won’t be shown again.</p>
           <div className="flex items-center gap-2">
-            <code className="flex-1 truncate rounded-lg bg-ink-950 px-3 py-2 font-mono text-xs text-cyan">{created}</code>
+            <code className="flex-1 truncate rounded-lg bg-ink-950 px-3 py-2 font-mono text-xs text-primary">{created}</code>
             <button
               type="button"
               className="btn btn-ghost !py-1.5 text-xs"
@@ -234,7 +234,7 @@ function Tokens() {
               {copied ? 'Copied!' : 'Copy'}
             </button>
           </div>
-          <button type="button" className="mt-3 text-xs text-zinc-400 hover:text-white" onClick={() => setCreated(null)}>I’ve saved it</button>
+          <button type="button" className="mt-3 text-xs text-neutral-400 hover:text-white" onClick={() => setCreated(null)}>I’ve saved it</button>
         </div>
       )}
 
@@ -246,21 +246,21 @@ function Tokens() {
           value={name}
           maxLength={60}
           onChange={(e) => setName(e.target.value)}
-          className="flex-1 rounded-xl border border-ink-700 bg-ink-850 px-4 py-2 text-sm text-white placeholder:text-zinc-500"
+          className="flex-1 rounded-xl border border-ink-700 bg-ink-850 px-4 py-2 text-sm text-white placeholder:text-neutral-500"
         />
         <button type="submit" className="btn btn-primary">Create token</button>
       </form>
       {error && <p role="alert" className="mb-4 text-sm text-red-400">{error}</p>}
 
       {active.length === 0 ? (
-        <p className="text-sm text-zinc-500">No active tokens.</p>
+        <p className="text-sm text-neutral-500">No active tokens.</p>
       ) : (
         <ul className="divide-y divide-ink-800 text-sm">
           {active.map((t) => (
             <li key={t.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
               <div>
                 <p className="text-white">{t.name}</p>
-                <p className="font-mono text-xs text-zinc-500">
+                <p className="font-mono text-xs text-neutral-500">
                   {t.token_prefix}… · created {fmtDate(t.created_at)} · {t.last_used_at ? `last used ${fmtDate(t.last_used_at)}` : 'never used'}
                 </p>
               </div>
@@ -289,17 +289,17 @@ function Downloads() {
   return (
     <Section id="downloads" title="Recent downloads">
       {rows === undefined ? (
-        <p className="text-sm text-zinc-500">Loading…</p>
+        <p className="text-sm text-neutral-500">Loading…</p>
       ) : rows.length === 0 ? (
-        <p className="text-sm text-zinc-500">
-          Nothing yet. <a href="/items" className="text-cyan hover:underline">Browse components</a>
+        <p className="text-sm text-neutral-500">
+          Nothing yet. <a href="/" className="text-primary hover:underline">Browse components</a>
         </p>
       ) : (
         <ul className="divide-y divide-ink-800 text-sm">
           {rows.map((r, i) => (
             <li key={i} className="flex justify-between gap-3 py-2.5">
-              {r.item ? <a href={`/items/${r.item.slug}`} className="text-white hover:text-cyan">{r.item.title}</a> : <span>Removed item</span>}
-              <span className="text-zinc-500">{r.channel.toUpperCase()} · {fmtDate(r.created_at)}</span>
+              {r.item ? <a href={`/items/${r.item.slug}`} className="text-white hover:text-primary">{r.item.title}</a> : <span>Removed item</span>}
+              <span className="text-neutral-500">{r.channel.toUpperCase()} · {fmtDate(r.created_at)}</span>
             </li>
           ))}
         </ul>
@@ -315,8 +315,8 @@ function Profile({ session, pro }: { session: Session; pro: boolean | undefined 
     <div className="flex flex-wrap items-center justify-between gap-4">
       <div>
         <h1 className="mb-1 text-3xl font-bold">Account</h1>
-        <p className="text-sm text-zinc-400">
-          {session.user.email} · {pro ? <span className="text-pro">Pro</span> : 'Free plan'}
+        <p className="text-sm text-neutral-400">
+          {session.user.email} · {pro ? <span className="text-primary">Pro</span> : 'Free plan'}
         </p>
       </div>
       <button
@@ -349,20 +349,20 @@ export default function AccountApp() {
   }, []);
 
   if (!backendConfigured) {
-    return <div className="card p-6 text-sm text-zinc-300">Accounts aren’t configured yet. Set the Supabase environment variables and rebuild.</div>;
+    return <div className="card p-6 text-sm text-neutral-300">Accounts aren’t configured yet. Set the Supabase environment variables and rebuild.</div>;
   }
   if (!session) {
-    return <div className="flex justify-center py-20"><div className="h-8 w-8 animate-spin rounded-full border-2 border-ink-600 border-t-cyan" /></div>;
+    return <div className="flex justify-center py-20"><div className="h-8 w-8 animate-spin rounded-full border-2 border-ink-600 border-t-primary" /></div>;
   }
 
   return (
     <div className="space-y-6">
       <Profile session={session} pro={pro} />
       {welcome && (
-        <div className="rounded-2xl border border-violet/40 bg-violet/10 p-5">
+        <div className="rounded-[var(--radius-card)] border border-primary/40 bg-primary/10 p-5">
           <p className="font-semibold text-white">Welcome to Pro 🎉</p>
-          <p className="mt-1 text-sm text-zinc-300">
-            Every item is unlocked. Install from your terminal with <code className="text-cyan">npx fw3d@latest login</code>, then <code className="text-cyan">add</code> any item.
+          <p className="mt-1 text-sm text-neutral-300">
+            Every item is unlocked. Install from your terminal with <code className="text-primary">npx fw3d@latest login</code>, then <code className="text-primary">add</code> any item.
           </p>
         </div>
       )}
