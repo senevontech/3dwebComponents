@@ -1,0 +1,40 @@
+{
+  "name": "web",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "tsc --noEmit",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.1.10",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "@fw3d/registry": "workspace:*",
+    "@fw3d/types": "workspace:*",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@supabase/supabase-js": "^2.120.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@fw3d/registry-build": "workspace:*",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "typescript": "~5.9.3"
+  }
+}

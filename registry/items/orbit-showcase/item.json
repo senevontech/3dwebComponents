@@ -1,0 +1,26 @@
+{
+  "slug": "orbit-showcase",
+  "title": "Orbit Showcase",
+  "summary": "Product turntable on a glowing pedestal with orbit rings, drag-to-rotate controls and a spec panel.",
+  "category": "showcase",
+  "tags": ["product", "turntable", "pedestal", "drag", "ecommerce"],
+  "tier": "pro",
+  "version": "1.0.0",
+  "entry": "OrbitShowcase.tsx",
+  "exportName": "OrbitShowcase",
+  "files": ["OrbitShowcase.tsx", "index.ts"],
+  "model": { "source": "source/orbit-showcase.glb", "target": "models/orbit-showcase.glb", "preview": true },
+  "dependencies": {},
+  "props": [
+    { "name": "title", "type": "string", "default": "Model K‑1 Sculpture" },
+    { "name": "eyebrow", "type": "string", "default": "New release" },
+    { "name": "accent", "type": "color", "default": "#f97316" },
+    { "name": "finish", "type": "select", "default": "chrome", "options": ["chrome", "matte", "gold"] },
+    { "name": "background", "type": "color", "default": "#0b0b0f" },
+    { "name": "autoRotate", "type": "boolean", "default": true }
+  ],
+  "budgets": { "maxGlbKB": 2500 },
+  "credits": "FutureWeb3D studio",
+  "featured": true,
+  "changelog": [{ "version": "1.0.0", "note": "Initial release" }]
+}

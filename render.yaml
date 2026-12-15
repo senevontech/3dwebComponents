@@ -1,0 +1,52 @@
+# Render Blueprint: static site (see docs/02-architecture.md → Deployment)
+services:
+  - type: web
+    name: futureweb3d-web
+    runtime: static
+    # registry-build (optimizes models, writes manifests and zips), then the Astro build
+    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm build
+    staticPublishPath: ./apps/web/dist
+    pullRequestPreviewsEnabled: true
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: PUBLIC_SITE_URL # e.g. https://futureweb3d.com
+        sync: false
+      - key: PUBLIC_SUPABASE_URL
+        sync: false
+      - key: PUBLIC_SUPABASE_ANON_KEY
+        sync: false
+      - key: PUBLIC_RAZORPAY_KEY_ID
+        sync: false
+      # Never add SUPABASE_SERVICE_ROLE_KEY or any Razorpay secret here.
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /_astro/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      # Asset paths include the item version, so they can be cached forever
+      - path: /registry-assets/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      # Manifests change on every release: let clients revalidate
+      - path: /r/*
+        name: Cache-Control
+        value: public, max-age=300
+      - path: /r/*
+        name: Access-Control-Allow-Origin
+        value: "*"
+    routes:
+      - type: rewrite
+        source: /account/*
+        destination: /account/index.html
+      - type: rewrite
+        source: /admin/*
+        destination: /admin/index.html

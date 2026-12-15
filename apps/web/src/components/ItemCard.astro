@@ -1,0 +1,39 @@
+---
+import type { CatalogItem } from '@fw3d/types';
+import { CATEGORIES, accentOf } from '../lib/catalog';
+interface Props {
+  item: CatalogItem;
+}
+const { item } = Astro.props;
+const accent = accentOf(item);
+---
+
+<a
+  href={`/items/${item.slug}`}
+  class="group card block overflow-hidden transition hover:-translate-y-0.5 hover:border-ink-600"
+  data-item
+  data-category={item.category}
+  data-tier={item.tier}
+  data-search={`${item.title} ${item.summary} ${item.tags.join(' ')}`.toLowerCase()}
+>
+  <!-- TODO: replace with poster.webp / preview.mp4 once the pipeline renders posters -->
+  <div class="relative aspect-[16/10] overflow-hidden grid-bg" style={`background-color:#0b0b12`}>
+    <div
+      class="absolute inset-0 transition duration-500 group-hover:scale-110"
+      style={`background: radial-gradient(45% 55% at 50% 55%, ${accent}66, transparent 70%)`}
+    >
+    </div>
+    <svg class="absolute top-1/2 left-1/2 h-20 w-20 -translate-x-1/2 -translate-y-1/2 transition duration-700 group-hover:rotate-[30deg]" viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16 2 29 9.5v13L16 30 3 22.5v-13Z" fill="none" stroke={accent} stroke-width="1.2" stroke-linejoin="round" />
+      <path d="M16 2v28M3 9.5l13 7.5 13-7.5" fill="none" stroke={accent} stroke-width=".8" opacity=".6" />
+    </svg>
+    <span class:list={['badge absolute top-3 right-3', item.tier === 'pro' ? 'badge-pro' : 'badge-free']}>{item.tier}</span>
+  </div>
+  <div class="space-y-1.5 p-4">
+    <div class="flex items-center justify-between gap-2">
+      <h3 class="font-semibold">{item.title}</h3>
+      <span class="text-xs text-zinc-500">{CATEGORIES[item.category]}</span>
+    </div>
+    <p class="line-clamp-2 text-sm text-zinc-400">{item.summary}</p>
+  </div>
+</a>

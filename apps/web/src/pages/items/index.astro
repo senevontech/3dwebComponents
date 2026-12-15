@@ -1,0 +1,73 @@
+---
+import Base from '../../layouts/Base.astro';
+import ItemCard from '../../components/ItemCard.astro';
+import { catalog, usedCategories } from '../../lib/catalog';
+
+const items = [...catalog].sort((a, b) => Number(b.featured) - Number(a.featured) || a.title.localeCompare(b.title));
+---
+
+<Base title="All components" description="Browse every 3D website section: hero scenes, product showcases, interactive backgrounds and more.">
+  <section class="container-page py-14">
+    <h1 class="mb-3 text-4xl font-bold">Components</h1>
+    <p class="mb-10 text-zinc-400">{catalog.length} ready-made 3D sections. Preview live, customize, then install.</p>
+
+    <div class="mb-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between" data-filters>
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Category">
+        <button class="btn btn-ghost aria-pressed:border-violet aria-pressed:text-white" data-cat="" aria-pressed="true">All</button>
+        {
+          usedCategories().map((c) => (
+            <button class="btn btn-ghost aria-pressed:border-violet aria-pressed:text-white" data-cat={c.slug} aria-pressed="false">
+              {c.name}
+            </button>
+          ))
+        }
+      </div>
+      <div class="flex gap-2">
+        <select class="rounded-full border border-ink-700 bg-ink-900 px-4 py-2 text-sm" data-tier aria-label="Tier">
+          <option value="">Free + Pro</option>
+          <option value="free">Free only</option>
+          <option value="pro">Pro only</option>
+        </select>
+        <input
+          type="search"
+          placeholder="Search…"
+          class="w-full rounded-full border border-ink-700 bg-ink-900 px-4 py-2 text-sm lg:w-64"
+          data-search
+          aria-label="Search components"
+        />
+      </div>
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-grid>
+      {items.map((item) => <ItemCard item={item} />)}
+    </div>
+    <p class="hidden py-16 text-center text-zinc-500" data-empty>No components match your filters.</p>
+  </section>
+</Base>
+
+<script>
+  // Client-side filtering. Swap for Pagefind when the catalog grows past ~100 items.
+  const root = document.querySelector<HTMLElement>('[data-filters]')!;
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-item]')];
+  const empty = document.querySelector<HTMLElement>('[data-empty]')!;
+  const state = { cat: new URLSearchParams(location.search).get('category') ?? '', tier: '', q: '' };
+
+  function apply() {
+    let shown = 0;
+    for (const c of cards) {
+      const ok =
+        (!state.cat || c.dataset.category === state.cat) &&
+        (!state.tier || c.dataset.tier === state.tier) &&
+        (!state.q || c.dataset.search!.includes(state.q));
+      c.hidden = !ok;
+      if (ok) shown++;
+    }
+    empty.hidden = shown > 0;
+    empty.classList.toggle('hidden', shown > 0);
+    root.querySelectorAll<HTMLElement>('[data-cat]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cat === state.cat)));
+  }
+  root.querySelectorAll<HTMLElement>('[data-cat]').forEach((b) => b.addEventListener('click', () => ((state.cat = b.dataset.cat!), apply())));
+  root.querySelector<HTMLSelectElement>('[data-tier]')!.addEventListener('change', (e) => ((state.tier = (e.target as HTMLSelectElement).value), apply()));
+  root.querySelector<HTMLInputElement>('[data-search]')!.addEventListener('input', (e) => ((state.q = (e.target as HTMLInputElement).value.trim().toLowerCase()), apply()));
+  apply();
+</script>

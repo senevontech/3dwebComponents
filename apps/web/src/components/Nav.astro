@@ -1,0 +1,36 @@
+---
+import Logo from './Logo.astro';
+import AuthMenu from '../islands/AuthMenu';
+import { NAV } from '../config';
+const path = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-40 border-b border-ink-800/80 bg-ink-950/75 backdrop-blur-xl">
+  <div class="container-page flex h-16 items-center justify-between gap-6">
+    <div class="flex items-center gap-10">
+      <Logo />
+      <nav class="hidden items-center gap-7 text-sm md:flex" aria-label="Main">
+        {
+          NAV.map((n) => (
+            <a
+              href={n.href}
+              class:list={['transition hover:text-white', path.startsWith(n.href) ? 'text-white' : 'text-zinc-400']}
+              aria-current={path.startsWith(n.href) ? 'page' : undefined}
+            >
+              {n.label}
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+    <AuthMenu client:only="react">
+      <div slot="fallback" class="flex items-center gap-3">
+        <a href="/login" class="btn btn-ghost hidden sm:inline-flex">Sign in</a>
+        <a href="/pricing" class="btn btn-primary">Get Pro</a>
+      </div>
+    </AuthMenu>
+  </div>
+  <nav class="container-page flex gap-6 overflow-x-auto pb-3 text-sm md:hidden" aria-label="Main mobile">
+    {NAV.map((n) => <a href={n.href} class="text-zinc-400 hover:text-white">{n.label}</a>)}
+  </nav>
+</header>

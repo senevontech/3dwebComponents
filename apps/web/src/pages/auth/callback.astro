@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import AuthCallback from '../../islands/AuthCallback';
+---
+
+<Base title="Signing in" bare>
+  <section class="container-page flex min-h-[70vh] items-center justify-center">
+    <div class="w-full max-w-sm">
+      <AuthCallback client:only="react" />
+    </div>
+  </section>
+</Base>

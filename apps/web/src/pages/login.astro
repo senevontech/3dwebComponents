@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import LoginForm from '../islands/LoginForm';
+---
+
+<Base title="Sign in" description="Sign in to FutureWeb3D.">
+  <section class="container-page flex min-h-[70vh] items-center justify-center py-16">
+    <div class="w-full max-w-sm">
+      <h1 class="mb-2 text-center text-3xl font-bold">Sign in</h1>
+      <p class="mb-8 text-center text-sm text-zinc-400">New here? The same buttons create your account.</p>
+      <LoginForm client:only="react">
+        <div slot="fallback" class="card h-80"></div>
+      </LoginForm>
+      <p class="mt-6 text-center text-xs text-zinc-500">
+        By continuing you agree to our <a href="/terms" class="underline">Terms</a> and <a href="/privacy" class="underline">Privacy Policy</a>.
+      </p>
+    </div>
+  </section>
+</Base>

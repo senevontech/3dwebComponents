@@ -1,0 +1,27 @@
+---
+import Base from './Base.astro';
+interface Props {
+  frontmatter?: { title?: string; description?: string; updated?: string; draft?: boolean };
+  title?: string;
+  description?: string;
+}
+const fm = Astro.props.frontmatter ?? {};
+const title = fm.title ?? Astro.props.title;
+const description = fm.description ?? Astro.props.description;
+---
+
+<Base title={title} description={description}>
+  <article class="container-page py-14">
+    <div class="prose-page">
+      {
+        fm.draft && (
+          <blockquote>
+            <strong>Draft.</strong> This page is placeholder text and must be reviewed (ideally by a lawyer/CA) before launch.
+          </blockquote>
+        )
+      }
+      {fm.updated && <p class="text-sm text-zinc-500">Last updated: {fm.updated}</p>}
+      <slot />
+    </div>
+  </article>
+</Base>

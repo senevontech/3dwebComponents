@@ -1,0 +1,88 @@
+---
+import Base from '../layouts/Base.astro';
+import ItemCard from '../components/ItemCard.astro';
+import HomeHero from '../islands/HomeHero';
+import { catalog, getItem, usedCategories } from '../lib/catalog';
+import { SITE } from '../config';
+
+const featured = catalog.filter((i) => i.featured).slice(0, 6);
+const hero = getItem('crystal-hero');
+const channels = [
+  {
+    title: 'CLI',
+    body: 'One command writes the component, downloads the optimized model and installs dependencies.',
+    code: `${SITE.cli} add crystal-hero`,
+  },
+  {
+    title: 'AI prompt',
+    body: 'Copy a ready-made prompt into Cursor, Claude Code, v0 or Bolt and let your agent wire it in.',
+    code: 'Add the "Crystal Hero" 3D section…',
+  },
+  {
+    title: 'Download',
+    body: 'Get a zip with the React component, the .glb model, a README and the license.',
+    code: 'crystal-hero-1.0.0.zip',
+  },
+];
+---
+
+<Base>
+  <HomeHero client:only="react" modelUrl={hero?.previewModelUrl} />
+
+  <section class="container-page py-24">
+    <div class="mb-10 flex items-end justify-between gap-6">
+      <div>
+        <p class="eyebrow mb-3">Featured</p>
+        <h2 class="text-3xl font-bold sm:text-4xl">Drop-in 3D, production ready</h2>
+      </div>
+      <a href="/items" class="btn btn-ghost hidden sm:inline-flex">View all →</a>
+    </div>
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {featured.map((item) => <ItemCard item={item} />)}
+    </div>
+  </section>
+
+  <section class="border-y border-ink-800 bg-ink-900/40">
+    <div class="container-page py-24">
+      <p class="eyebrow mb-3">How it works</p>
+      <h2 class="mb-12 max-w-2xl text-3xl font-bold sm:text-4xl">Three ways to ship a 3D section. Pick yours.</h2>
+      <div class="grid gap-5 md:grid-cols-3">
+        {
+          channels.map((c, i) => (
+            <div class="card p-6">
+              <span class="font-mono text-xs text-zinc-500">0{i + 1}</span>
+              <h3 class="mt-2 mb-2 text-xl font-semibold">{c.title}</h3>
+              <p class="mb-5 text-sm text-zinc-400">{c.body}</p>
+              <code class="block truncate rounded-lg bg-ink-950 px-3 py-2 font-mono text-[13px] text-cyan">{c.code}</code>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="container-page py-24">
+    <p class="eyebrow mb-3">Categories</p>
+    <h2 class="mb-10 text-3xl font-bold sm:text-4xl">Built for real sections</h2>
+    <div class="flex flex-wrap gap-3">
+      {
+        usedCategories().map((c) => (
+          <a href={`/categories/${c.slug}`} class="btn btn-ghost">
+            {c.name} <span class="text-zinc-500">{c.count}</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="container-page">
+    <div class="card relative overflow-hidden px-8 py-16 text-center sm:px-16">
+      <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_80%_at_50%_120%,rgb(139_92_246/.35),transparent)]"></div>
+      <h2 class="relative mb-4 text-3xl font-bold sm:text-4xl">Unlock every Pro section</h2>
+      <p class="relative mx-auto mb-8 max-w-xl text-zinc-400">
+        Full-quality models, source files, CLI installs for every item and a commercial license. Cancel anytime.
+      </p>
+      <a href="/pricing" class="btn btn-accent relative">See pricing</a>
+    </div>
+  </section>
+</Base>

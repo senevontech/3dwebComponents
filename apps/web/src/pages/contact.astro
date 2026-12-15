@@ -1,0 +1,17 @@
+---
+import Prose from '../layouts/Prose.astro';
+import { SITE } from '../config';
+---
+
+<Prose title="Contact" description={`Contact ${SITE.name} support.`}>
+  <h1>Contact us</h1>
+  <p>We usually reply within one business day.</p>
+  <table>
+    <tbody>
+      <tr><th>Support and billing</th><td><a href={`mailto:${SITE.email}`}>{SITE.email}</a></td></tr>
+      <tr><th>Business name</th><td>{SITE.legalEntity}</td></tr>
+      <tr><th>Registered address</th><td>{SITE.address}</td></tr>
+    </tbody>
+  </table>
+  <p>For refund requests, please email from the address you use to sign in. See our <a href="/refunds">refund & cancellation policy</a>.</p>
+</Prose>

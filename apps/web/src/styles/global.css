@@ -1,0 +1,106 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/space-grotesk';
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Space Grotesk Variable', 'Inter Variable', ui-sans-serif, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Code', Menlo, monospace;
+
+  --color-ink-950: #07070b;
+  --color-ink-900: #0d0d14;
+  --color-ink-850: #12121b;
+  --color-ink-800: #181823;
+  --color-ink-700: #23232f;
+  --color-ink-600: #34344a;
+  --color-violet: #8b5cf6;
+  --color-cyan: #22d3ee;
+  --color-pro: #f59e0b;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-ink-950);
+    color: #e4e4ec;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    font-family: var(--font-sans);
+    min-height: 100dvh;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    color: #fff;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--color-violet) 60%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-cyan);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition;
+  }
+  .btn-primary {
+    @apply bg-white text-ink-950 hover:bg-zinc-200;
+  }
+  .btn-accent {
+    @apply bg-violet text-white shadow-[0_10px_40px_-12px_var(--color-violet)] hover:brightness-110;
+  }
+  .btn-ghost {
+    @apply border border-ink-700 text-zinc-200 hover:border-ink-600 hover:bg-ink-800;
+  }
+  .card {
+    @apply rounded-2xl border border-ink-700/70 bg-ink-900;
+  }
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold tracking-wide uppercase;
+  }
+  .badge-free {
+    @apply bg-emerald-400/10 text-emerald-300 ring-1 ring-emerald-400/30;
+  }
+  .badge-pro {
+    @apply bg-pro/10 text-pro ring-1 ring-pro/30;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold tracking-[0.2em] text-cyan uppercase;
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  /* Long-form text (docs, legal) */
+  .prose-page {
+    @apply max-w-3xl text-[15px] leading-7 text-zinc-300;
+  }
+  .prose-page h1 { @apply mb-6 text-4xl font-bold; }
+  .prose-page h2 { @apply mt-12 mb-4 text-2xl font-semibold; }
+  .prose-page h3 { @apply mt-8 mb-3 text-lg font-semibold; }
+  .prose-page p { @apply my-4; }
+  .prose-page ul { @apply my-4 list-disc space-y-1 pl-6; }
+  .prose-page ol { @apply my-4 list-decimal space-y-1 pl-6; }
+  .prose-page a { @apply text-cyan underline-offset-4 hover:underline; }
+  .prose-page code:not(pre code) { @apply rounded bg-ink-800 px-1.5 py-0.5 font-mono text-[13px] text-zinc-100; }
+  .prose-page pre { @apply my-5 overflow-x-auto rounded-xl border border-ink-700 p-4 text-[13px] leading-6; }
+  .prose-page table { @apply my-6 w-full text-left text-sm; }
+  .prose-page th { @apply border-b border-ink-700 py-2 pr-4 font-semibold text-zinc-100; }
+  .prose-page td { @apply border-b border-ink-800 py-2 pr-4; }
+  .prose-page blockquote { @apply my-6 rounded-xl border border-pro/30 bg-pro/5 px-4 py-3 text-amber-100; }
+}
+
+/* Code blocks from Astro <Code> */
+.astro-code {
+  @apply overflow-x-auto rounded-xl p-4 text-[13px] leading-6;
+  background-color: var(--color-ink-900) !important;
+}

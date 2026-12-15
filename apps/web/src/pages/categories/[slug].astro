@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import ItemCard from '../../components/ItemCard.astro';
+import { catalog, usedCategories } from '../../lib/catalog';
+
+export function getStaticPaths() {
+  return usedCategories().map((c) => ({ params: { slug: c.slug }, props: { name: c.name } }));
+}
+const { slug } = Astro.params;
+const { name } = Astro.props;
+const items = catalog.filter((i) => i.category === slug);
+---
+
+<Base title={`${name}: 3D components`} description={`${items.length} ready-made 3D ${name.toLowerCase()} for React and Next.js. Preview live, install with one command.`}>
+  <section class="container-page py-14">
+    <nav class="mb-6 text-sm text-zinc-500"><a href="/items" class="hover:text-white">Components</a> <span class="mx-2">/</span> {name}</nav>
+    <h1 class="mb-3 text-4xl font-bold">{name}</h1>
+    <p class="mb-10 text-zinc-400">{items.length} 3D {name.toLowerCase()} for React, Next.js, Vite and Astro.</p>
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map((item) => <ItemCard item={item} />)}
+    </div>
+  </section>
+</Base>

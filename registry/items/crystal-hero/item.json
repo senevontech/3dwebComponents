@@ -1,0 +1,26 @@
+{
+  "slug": "crystal-hero",
+  "title": "Crystal Hero",
+  "summary": "Iridescent floating crystal with orbiting shards, pointer parallax and a headline with a call to action.",
+  "category": "hero",
+  "tags": ["crystal", "iridescent", "dark", "saas", "parallax"],
+  "tier": "free",
+  "version": "1.0.0",
+  "entry": "CrystalHero.tsx",
+  "exportName": "CrystalHero",
+  "files": ["CrystalHero.tsx", "index.ts"],
+  "model": { "source": "source/crystal-hero.glb", "target": "models/crystal-hero.glb", "preview": false },
+  "dependencies": {},
+  "props": [
+    { "name": "title", "type": "string", "default": "Build websites in three dimensions" },
+    { "name": "subtitle", "type": "string", "default": "Drop-in 3D sections for React. One command, zero Blender." },
+    { "name": "ctaLabel", "type": "string", "default": "Get started" },
+    { "name": "accent", "type": "color", "default": "#8b5cf6" },
+    { "name": "background", "type": "color", "default": "#07060d" },
+    { "name": "speed", "type": "number", "default": 1, "min": 0, "max": 3, "step": 0.1 }
+  ],
+  "budgets": { "maxGlbKB": 400 },
+  "credits": "FutureWeb3D studio",
+  "featured": true,
+  "changelog": [{ "version": "1.0.0", "note": "Initial release" }]
+}

@@ -1,0 +1,38 @@
+---
+import Logo from './Logo.astro';
+import { SITE } from '../config';
+import { usedCategories } from '../lib/catalog';
+const year = new Date().getFullYear();
+const cols = [
+  { title: 'Product', links: [{ href: '/items', label: 'All components' }, { href: '/pricing', label: 'Pricing' }, { href: '/docs', label: 'Docs' }, { href: '/llms.txt', label: 'llms.txt' }] },
+  { title: 'Categories', links: usedCategories().map((c) => ({ href: `/categories/${c.slug}`, label: c.name })) },
+  { title: 'Legal', links: [{ href: '/terms', label: 'Terms' }, { href: '/privacy', label: 'Privacy' }, { href: '/refunds', label: 'Refunds & cancellation' }, { href: '/shipping', label: 'Shipping & delivery' }, { href: '/license', label: 'License' }, { href: '/contact', label: 'Contact' }] },
+];
+---
+
+<footer class="mt-24 border-t border-ink-800">
+  <div class="container-page grid gap-10 py-14 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
+    <div class="space-y-4">
+      <Logo />
+      <p class="max-w-xs text-sm text-zinc-400">{SITE.tagline}. Ready-made 3D sections you can install with one command.</p>
+    </div>
+    {
+      cols.map((col) => (
+        <div>
+          <h3 class="mb-3 text-sm font-semibold">{col.title}</h3>
+          <ul class="space-y-2 text-sm text-zinc-400">
+            {col.links.map((l) => (
+              <li>
+                <a href={l.href} class="hover:text-white">{l.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+  <div class="container-page flex flex-col justify-between gap-2 border-t border-ink-800 py-6 text-xs text-zinc-500 sm:flex-row">
+    <p>© {year} {SITE.legalEntity}. All rights reserved.</p>
+    <p>Payments processed securely by Razorpay.</p>
+  </div>
+</footer>
