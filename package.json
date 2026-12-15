@@ -11,6 +11,7 @@
     "build": "turbo run build",
     "check": "turbo run check",
     "registry:build": "pnpm --filter @fw3d/registry-build run build",
+    "registry:compress": "pnpm --filter @fw3d/registry-build run compress",
     "registry:upload": "pnpm --filter @fw3d/registry-build run upload",
     "registry:fixtures": "pnpm --filter @fw3d/registry-build run fixtures",
     "test:functions": "tsx --test supabase/functions/_tests/*.test.ts",

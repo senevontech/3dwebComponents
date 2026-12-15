@@ -1,5 +1,5 @@
-# Optimized source models (.glb, a few MB each) live in plain git so Render can build them.
-# Large working files (.blend, raw textures) use Git LFS. They are only needed for Pro source zips in CI.
-registry/items/**/source/*.blend filter=lfs diff=lfs merge=lfs -text
+# Source models (.glb) live in plain git so Render can build them. They are committed with lossless
+# Meshopt compression (`pnpm registry:compress`), about a fifth of the raw size.
+# .blend files are not committed at all (see .gitignore). Raw textures, if ever needed, use Git LFS.
 registry/items/**/source/*.psd filter=lfs diff=lfs merge=lfs -text
 registry/items/**/source/*.exr filter=lfs diff=lfs merge=lfs -text

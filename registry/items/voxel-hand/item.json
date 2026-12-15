@@ -1,0 +1,27 @@
+{
+  "slug": "voxel-hand",
+  "title": "Voxel Hand",
+  "summary": "Rigged hand of 2,700 textured cubes that assemble on scroll, then fist, point, peace and wave as you scroll. Cubes dodge the cursor.",
+  "category": "scroll",
+  "tags": ["scroll", "voxel", "cubes", "hand", "rigged", "animation", "interactive", "blender"],
+  "tier": "pro",
+  "version": "1.0.0",
+  "entry": "VoxelHand.tsx",
+  "exportName": "VoxelHand",
+  "files": ["VoxelHand.tsx", "index.ts"],
+  "model": { "source": "source/voxel-hand.glb", "target": "models/voxel-hand.glb", "preview": true },
+  "dependencies": {},
+  "props": [
+    { "name": "eyebrow", "type": "string", "default": "Scroll story" },
+    { "name": "color", "type": "color", "default": "#f3efe7" },
+    { "name": "accent", "type": "color", "default": "#fcba03" },
+    { "name": "background", "type": "color", "default": "#0b0b0f" },
+    { "name": "finish", "type": "select", "default": "clay", "options": ["clay", "gloss", "metal"] },
+    { "name": "assemble", "type": "boolean", "default": true, "description": "Cubes fly in and assemble at the start of the scroll." },
+    { "name": "interactive", "type": "boolean", "default": true, "description": "The pointer pushes cubes aside." }
+  ],
+  "budgets": { "maxGlbKB": 2500 },
+  "credits": "FutureWeb3D studio. Modelled, rigged and animated in Blender (source/voxel_hand.py).",
+  "featured": true,
+  "changelog": [{ "version": "1.0.0", "note": "Initial release" }]
+}

@@ -6,10 +6,11 @@
  */
 import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
-import { Document, NodeIO, type Buffer as GBuffer, type Scene } from '@gltf-transform/core';
+import { Document, type Buffer as GBuffer, type Scene } from '@gltf-transform/core';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { ITEMS_DIR } from './paths.ts';
+import { compressSource, io } from './gltf.ts';
 
 function mulberry32(seed: number) {
   return () => {
@@ -52,7 +53,7 @@ async function write(doc: Document, slug: string) {
   const dir = path.join(ITEMS_DIR, slug, 'source');
   await mkdir(dir, { recursive: true });
   const file = path.join(dir, `${slug}.glb`);
-  await new NodeIO().write(file, doc);
+  await io.write(file, await compressSource(doc));
   console.log('wrote', path.relative(process.cwd(), file));
 }
 

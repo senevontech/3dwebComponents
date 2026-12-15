@@ -1,0 +1,38 @@
+---
+// Test page for 3D items running full-page (pinned scroll story), outside the 560px item preview box.
+import Base from '../layouts/Base.astro';
+import { VoxelHand } from '../../../../registry/items/voxel-hand';
+import { formatBytes, getItem } from '../lib/catalog';
+
+const hand = getItem('voxel-hand');
+if (!hand) throw new Error('voxel-hand is missing from the catalog: run pnpm registry:build');
+const stats = hand.stats;
+---
+
+<Base title="3D test" description="Test page for FutureWeb3D items running full-page.">
+  <section class="container-page pt-16 pb-20 sm:pt-24">
+    <p class="mb-4 text-sm font-semibold tracking-[0.18em] text-primary uppercase">3D test</p>
+    <h1 class="display-xl max-w-[12ch]">{hand.title}</h1>
+    <p class="lead mt-6 max-w-2xl">
+      Scroll down: the cubes assemble, then the hand makes a fist, points, shows a peace sign and waves. Scroll back up to
+      play it in reverse. Move your cursor over the hand to push the cubes aside.
+    </p>
+    {
+      stats && (
+        <ul class="mt-8 flex flex-wrap gap-2 text-xs text-mist/70">
+          <li class="border border-graphite px-3 py-1">{stats.triangles.toLocaleString('en')} triangles</li>
+          <li class="border border-graphite px-3 py-1">{formatBytes(stats.previewBytes ?? stats.bytes)} model</li>
+          <li class="border border-graphite px-3 py-1">17 bones · 1 baked clip</li>
+        </ul>
+      )
+    }
+  </section>
+
+  <!-- Full-page mode: 400svh of scroll, stage pinned to the viewport -->
+  <VoxelHand client:only="react" modelUrl={hand.previewModelUrl} />
+
+  <section class="container-page py-24 text-center">
+    <p class="lead">End of the scroll story.</p>
+    <a href={`/items/${hand.slug}`} class="btn btn-primary mt-6 inline-block">See the item page</a>
+  </section>
+</Base>

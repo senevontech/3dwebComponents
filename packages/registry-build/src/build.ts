@@ -12,14 +12,14 @@
 import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
-import { Logger, NodeIO, type Document } from '@gltf-transform/core';
-import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
+import { Logger, type Document } from '@gltf-transform/core';
 import { dedup, meshopt, prune, simplify, textureCompress, weld } from '@gltf-transform/functions';
-import { MeshoptDecoder, MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
+import { MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
 import sharp from 'sharp';
 import { strToU8, zipSync, type Zippable } from 'fflate';
 import { CATEGORIES, ItemMeta, Manifest, PEER_DEPENDENCIES, toUsage, type CatalogItem, type ModelStats } from '@fw3d/types';
 import { ITEMS_DIR, OUT_DIR, OUT_PRO, OUT_PUBLIC, WEB_GENERATED, WEB_PUBLIC } from './paths.ts';
+import { io, isCompressed } from './gltf.ts';
 
 const SITE_URL = (process.env.PUBLIC_SITE_URL || 'http://localhost:4321').replace(/\/$/, '');
 /** Absolute base for public assets in manifests (CLI downloads). Defaults to the site itself. */
@@ -27,11 +27,6 @@ const ASSET_BASE = (process.env.PUBLIC_ASSET_BASE_URL || `${SITE_URL}/registry-a
 /** Base the site uses for previews (relative when served by the site itself). */
 const SITE_ASSET_BASE = process.env.PUBLIC_ASSET_BASE_URL ? ASSET_BASE : '/registry-assets';
 const CLI = 'npx fw3d@latest';
-
-await Promise.all([MeshoptEncoder.ready, MeshoptDecoder.ready, MeshoptSimplifier.ready]);
-const io = new NodeIO()
-  .registerExtensions(ALL_EXTENSIONS)
-  .registerDependencies({ 'meshopt.decoder': MeshoptDecoder, 'meshopt.encoder': MeshoptEncoder });
 
 // --- Model helpers -------------------------------------------
 
@@ -179,6 +174,10 @@ async function buildItem(dir: string): Promise<CatalogItem> {
   if (meta.model) {
     const source = path.join(dir, meta.model.source);
     if (!existsSync(source)) throw new Error(`${meta.slug}: missing model ${meta.model.source} (run pnpm registry:fixtures for samples)`);
+    // Sources are committed losslessly compressed so the repo stays small (see gltf.ts).
+    if (!isCompressed(await io.read(source))) {
+      throw new Error(`${meta.slug}: ${meta.model.source} is not compressed. Run: pnpm registry:compress ${meta.slug}`);
+    }
     const fileName = path.basename(meta.model.target);
     const full = await optimize(source, 'full');
     stats = { ...full.stats, bytes: full.bytes.byteLength };

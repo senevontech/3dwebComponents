@@ -32,7 +32,6 @@ export const placeholders: PlaceholderItem[] = [
 
   // Scroll stories
   { slug: 'camera-flythrough', title: 'Camera Flythrough', category: 'scroll', tier: 'pro', tags: ['camera path', 'pinned', 'captions'], summary: 'Scrolling moves the camera along a path through a 3D scene, with pinned captions.' },
-  { slug: 'product-story', title: 'Product Story', category: 'scroll', tier: 'pro', tags: ['pinned', 'features', 'rotate'], summary: 'A pinned product rotates and reveals its features step by step as you scroll.' },
   { slug: 'layer-stack', title: 'Layer Stack', category: 'scroll', tier: 'pro', tags: ['ui layers', 'depth', 'saas'], summary: 'Stacked UI layers fan apart in 3D as the section scrolls into view.' },
 
   // 3D typography

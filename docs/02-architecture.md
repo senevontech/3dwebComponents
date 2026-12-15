@@ -53,7 +53,7 @@ futureweb3d/
 │     ├─ src/lib/               supabase client, razorpay loader, entitlement hook
 │     └─ src/content.config.ts  content collection that reads ../../registry/items/*/item.json
 ├─ registry/
-│  ├─ items/<slug>/             item.json, component .tsx files, poster, source .glb (.blend via Git LFS)
+│  ├─ items/<slug>/             item.json, component .tsx files, poster, source .glb (lossless Meshopt) + generator script; no .blend
 │  └─ shared/                   shared helpers shipped with items (e.g. useInView, Fallback)
 ├─ packages/
 │  ├─ cli/                      `fw3d` npm package

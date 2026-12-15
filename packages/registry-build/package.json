@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "tsx src/build.ts",
+    "compress": "tsx src/compress-source.ts",
     "fixtures": "tsx src/fixtures.ts",
     "upload": "tsx src/upload.ts"
   },

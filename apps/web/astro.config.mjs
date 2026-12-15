@@ -13,7 +13,7 @@ export default defineConfig({
   output: 'static',
   integrations: [
     react(),
-    sitemap({ filter: (page) => !/\/(404|account|admin|cli)\b/.test(page) && !/\/items\/$/.test(page) }),
+    sitemap({ filter: (page) => !/\/(404|account|admin|cli|3dtest)\b/.test(page) && !/\/items\/$/.test(page) }),
   ],
   vite: {
     plugins: [tailwindcss()],

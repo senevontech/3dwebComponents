@@ -22,6 +22,8 @@ const ITEMS: Record<string, CardMedia> = {
   'crystal-hero': mixkit(31491), // golden rings
   'orbit-showcase': mixkit(31497), // tunnel of black cubes
   'particle-field': mixkit(14154), // golden particles
+  // Phase 2: real recording of the component (scroll story played forward, then back, so it loops)
+  'voxel-hand': { src: '/media/videos/voxel-hand.mp4', poster: '/media/posters/voxel-hand.webp' },
 };
 
 /** Clips for site sections that are not items. */

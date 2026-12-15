@@ -11,11 +11,16 @@ registry/items/hero-orb/
 ├─ HeroOrbModel.tsx     model component (generated with gltfjsx, then cleaned up)
 ├─ index.ts             exports
 ├─ source/
-│  ├─ hero-orb.glb      exported from Blender, unoptimized (Git LFS)
-│  └─ hero-orb.blend    optional, Pro source download (Git LFS)
+│  ├─ hero-orb.glb      exported from Blender, full precision, lossless Meshopt (plain git)
+│  └─ hero_orb.py       generator script, when the model is built in code (headless Blender)
 ├─ poster.webp          1600×900 fallback and catalog thumbnail
 └─ preview.mp4          optional 6–10s loop for catalog hover
 ```
+
+### Source files (built to scale past 100 items)
+- **Source `.glb`: in git, compressed.** Run `pnpm registry:compress <slug>` after every export. It applies lossless Meshopt compression (no quantization, every float kept), about 5× smaller than Blender's raw export. `pnpm registry:build` fails on an uncompressed source.
+- **Models built in code:** commit the generator script (`source/<slug>.py`, run with headless Blender). The script is the source of truth. Its `.blend` output is optional and git-ignored.
+- **Hand-made `.blend` files: never in git** (`*.blend` is git-ignored). Keep them in the private `pro-assets` Supabase bucket. *Not wired yet:* the Pro zip currently includes the source `.glb` only.
 
 ### `item.json`
 ```json

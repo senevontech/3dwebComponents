@@ -14,6 +14,11 @@ apps/web/public/registry-assets/
 apps/web/src/generated/
 .registry-out/
 
+# Blender working files. Scripted models are rebuilt from their source/*.py; hand-made .blend files
+# go to the private Supabase bucket, not git (docs/06-content-pipeline.md).
+registry/items/**/*.blend
+registry/items/**/*.blend1
+
 # Supabase local
 supabase/.branches/
 supabase/.temp/

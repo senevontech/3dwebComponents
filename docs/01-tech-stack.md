@@ -31,7 +31,7 @@ Constraint: the site is deployed as a **static site on Render**, so there is no 
 
 ### Git-based item registry (not a CMS)
 Each item is code plus assets plus metadata. Code needs review, type-checking and visual testing, which a CMS upload form can't do. So:
-- **Source of truth:** the `registry/items/<slug>/` folders in the repo. Optimized-size source `.glb` files are kept in plain git so Render can build them. Large working files (`.blend`, raw textures) use **Git LFS**.
+- **Source of truth:** the `registry/items/<slug>/` folders in the repo. Source `.glb` files are kept in plain git so Render can build them, with lossless Meshopt compression (`pnpm registry:compress`, about a fifth of the raw size). `.blend` files are not in git: scripted models are rebuilt from their generator script, and hand-made `.blend` files go to the private Supabase bucket. Raw textures, if ever needed, use **Git LFS**.
 - A CI script optimizes the models, builds manifests and zips, and uploads them to Supabase Storage. It also upserts each item's metadata row into Postgres (used for gating, stats and admin).
 - The admin panel manages **state** (publish, feature, archive), not code.
 
