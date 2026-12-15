@@ -3,9 +3,13 @@ import { SITE } from '../config';
 ---
 
 <a href="/" class="group flex items-center gap-2.5 text-[17px] font-bold tracking-tight text-white" aria-label={`${SITE.name} home`}>
-  <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" class="transition-transform duration-700 group-hover:rotate-[60deg]">
-    <path d="M16 2 29 9.5v13L16 30 3 22.5v-13Z" fill="#ffc800" />
-    <path d="M16 17v13M3 9.5l13 7.5 13-7.5" fill="none" stroke="#000" stroke-width="1.6" stroke-linejoin="round" />
-  </svg>
+  <img
+    src="/favicon/favicon.png"
+    alt=""
+    width="32"
+    height="32"
+    class="h-8 w-8 transition-transform duration-500 group-hover:scale-110"
+    decoding="async"
+  />
   {SITE.name}
 </a>

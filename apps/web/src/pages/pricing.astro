@@ -41,7 +41,7 @@ const faq = [
 
 <Base title="Pricing" description="Free 3D components, or unlock every Pro section, full-quality models and a commercial license with FutureWeb3D Pro.">
   <section class="relative overflow-hidden pt-12 pb-16 sm:pt-20 sm:pb-24">
-    <Watermark text={PLANS.pro.price} class="-top-[0.08em] -right-[0.04em]" />
+    <Watermark text={PLANS.pro.price} class="top-2 right-0" />
     <div class="container-page relative">
       <p class="eyebrow mb-6" data-reveal="fade">Pricing</p>
       <RevealText as="h1" class="display-xl max-w-[11ch]" text="Simple. *Monthly.* Cancel anytime." />
@@ -65,7 +65,7 @@ const faq = [
           {p.highlight && <span class="badge badge-pro absolute top-7 right-7 sm:top-10 sm:right-10">Most popular</span>}
           <h2 class="text-2xl tracking-[-0.03em]">{p.name}</h2>
           <p class="mt-8 mb-8 flex items-baseline gap-2">
-            <span class:list={['text-[clamp(3.5rem,12vw,6.5rem)] leading-[0.85] font-bold tracking-[-0.06em]', p.highlight ? 'text-primary' : 'text-white']}>{p.price}</span>
+            <span class:list={['text-[clamp(3.5rem,12vw,6.5rem)] leading-[0.85] font-bold tracking-[-0.06em]', p.highlight ? 'text-gradient' : 'text-white']}>{p.price}</span>
             <span class="text-mist/60">/ {p.period}</span>
           </p>
           <ul class="mb-10 space-y-3.5 border-t border-graphite pt-8 text-[15px] text-mist/80">

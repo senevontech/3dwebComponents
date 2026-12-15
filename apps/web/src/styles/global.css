@@ -16,7 +16,8 @@
   --font-weight-black: 700;
 
   /* Palette */
-  --color-primary: #ffc800;
+  --color-primary: #fcba03; /* solid fallback: borders, outlines, small text */
+  --color-primary-end: #fc9403;
   --color-mist: #e8e8e8; /* accent: light */
   --color-graphite: #3d3d3d; /* accent: dark */
 
@@ -39,6 +40,26 @@
   --radius-4xl: 0;
   --radius-card: 0;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Primary gradient: fills use the diagonal, large text uses the vertical so split words line up */
+:root {
+  --gradient-primary: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-end) 100%);
+  --gradient-primary-text: linear-gradient(180deg, var(--color-primary) 10%, var(--color-primary-end) 95%);
+}
+
+/* Every bg-primary (and its hover/aria/group variants) paints the gradient over the solid fallback */
+@utility bg-primary {
+  background-image: var(--gradient-primary);
+}
+
+/* Gradient text for large display type */
+@utility text-gradient {
+  background-image: var(--gradient-primary-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
 }
 
 @layer base {
@@ -117,8 +138,8 @@
     opacity: 0.2;
     pointer-events: none;
     user-select: none;
-    -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 35%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 50%, rgb(0 0 0 / 0.3) 100%);
+    mask-image: linear-gradient(to bottom, #000 50%, rgb(0 0 0 / 0.3) 100%);
   }
 
   .eyebrow {
@@ -134,10 +155,10 @@
     @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-none px-6 py-2.5 text-sm font-bold whitespace-nowrap transition duration-300;
   }
   .btn-primary {
-    @apply bg-primary text-black hover:bg-white;
+    @apply bg-primary text-black hover:bg-white hover:bg-none;
   }
   .btn-light {
-    @apply bg-white text-black hover:bg-primary;
+    @apply bg-white bg-none text-black hover:bg-primary;
   }
   .btn-ghost {
     @apply border border-graphite text-mist hover:border-mist hover:text-white;
@@ -223,7 +244,7 @@
     @apply inline-flex min-h-10 items-center gap-2 rounded-none border border-graphite px-4 text-sm text-mist transition hover:border-mist hover:text-white;
   }
   .chip[aria-pressed='true'] {
-    @apply border-primary bg-primary text-black;
+    @apply border-transparent bg-primary text-black;
   }
 
   .field {
@@ -263,12 +284,20 @@
   display: inline-block;
   overflow: clip;
   vertical-align: top;
-  /* room for descenders under tight line-heights */
-  padding-bottom: 0.12em;
-  margin-bottom: -0.12em;
+  /* Room for ascenders, descenders and side overhangs under tight tracking/line-height.
+     Padding is cancelled by equal negative margins, so layout is unchanged. */
+  padding: 0.08em 0.12em 0.18em;
+  margin: -0.08em -0.12em -0.18em;
+}
+/* Once the reveal has finished, stop clipping entirely */
+.reveal-done .w {
+  overflow: visible;
 }
 .w > span {
   display: inline-block;
+  /* Same room on the word itself, so gradient text paints its descenders too */
+  padding: 0.08em 0.12em 0.18em;
+  margin: -0.08em -0.12em -0.18em;
 }
 
 @media (prefers-reduced-motion: no-preference) {

@@ -3,12 +3,12 @@
 interface Props {
   text: string;
   class?: string;
-  /** Drift sideways while scrolling (browsers with scroll-driven animations). */
+  /** Drift sideways while scrolling (browsers with scroll-driven animations). Off by default: drifting crops page-header watermarks. */
   drift?: boolean;
   /** Fade toward the bottom edge. */
   fade?: boolean;
 }
-const { text, class: className, drift = true, fade = true } = Astro.props;
+const { text, class: className, drift = false, fade = true } = Astro.props;
 ---
 
 <span aria-hidden="true" class:list={['watermark', drift && 'watermark-drift', className]} style={fade ? undefined : '-webkit-mask-image:none;mask-image:none'}>{text}</span>

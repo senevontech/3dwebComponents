@@ -24,7 +24,7 @@ const lang = (p: string) => (p.endsWith('.ts') ? 'ts' : 'tsx');
 
 <Base title={`${item.title}: ${CATEGORIES[item.category]}`} description={item.summary}>
   <section class="relative overflow-hidden pt-10 pb-10 sm:pt-16 sm:pb-14">
-    <Watermark text={item.title.split(' ')[0]} class="-top-[0.08em] -right-[0.04em]" />
+    <Watermark text={item.title.split(' ')[0]} class="top-2 right-0" />
     <div class="container-page relative">
     <nav class="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-mist/50" aria-label="Breadcrumb" data-reveal="fade">
       <a href="/" class="hover:text-primary">Components</a>

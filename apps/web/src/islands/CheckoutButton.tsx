@@ -54,7 +54,7 @@ export default function CheckoutButton({ siteName, planLabel }: Props) {
         name: siteName,
         description: planLabel,
         prefill: sub.prefill,
-        theme: { color: '#ffc800' },
+        theme: { color: '#fcba03' },
         handler: async (resp: RazorpayResponse) => {
           setState({ kind: 'busy', label: 'Confirming payment…' });
           try {
